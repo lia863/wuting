@@ -6884,7 +6884,7 @@ const SceneArt = (() => {
     const staMul = 0.78 + 0.28 * lim.diffEff;
     /* hotfix4：近抛缓解——真机 1225「抛得近反而难钓」：线短容错小，100 内鱼体力 -18%，到 230 线性归零 */
     const nearRelief = dist0 < 230 ? 0.82 + 0.18 * clamp((dist0 - 100) / 130, 0, 1) : 1;
-    const staminaMax = B.f.sta * staMul * nearRelief;
+    const staminaMax = B.f.sta * staMul * nearRelief * (Rogue.on && Rogue.enc && Rogue.enc.kind === 'boss' ? (Rogue.bossAnger ? Rogue.bossAnger() : 1) : 1); /* hotfix6：守主记仇乘区 */
     fight = {
       sp, roll, t: 0, len, quality, hookQ: q,
       rodLv, rodTier: lim.tier.name, weightRatio: lim.weightRatio,
@@ -10213,7 +10213,7 @@ const SceneArt = (() => {
       bossIntel: false, angerBoss: false, slowbolt: false,
       /* hotfix2 新增：successStreak 连竿计数 / potBet 赌鳞罐 / zhenUsed 镇湖石每趟一次 / fromGreedy 贪水标记 */
       successStreak: 0, potBet: false, zhenUsed: false, fromGreedy: false, fromGreedyPend: false,
-      talents: [], skills: [], skillCd: {}, rod: null, bloodAcc: 0, pavHealed: false, inPav: false, firstRarePend: false, freeSlipUsed: {},
+      talents: [], skills: [], skillCd: {}, rod: null, bloodAcc: 0, pavHealed: false, inPav: false, firstRarePend: false, freeSlipUsed: {}, bossRetry: 0, /* hotfix6：守主记仇层数 */
       /* 2a-2a 新增局内状态（不进局外存档；缺省即空 = 主线 / 无鱼汛）：variants = 险路水面变体标记；tides = 每更鱼汛 { boom, gone } */
       variants: {}, tides: {},
       /* 2a-2b 新增局内状态（不进局外存档）：w_omen = 天象；w_boss = 关底 Boss 变体；ev_* = 开局事件旗标 */
@@ -10835,7 +10835,7 @@ const SceneArt = (() => {
       r.inPav = false;
       if (final) { rogueStartEncounter('boss'); return; }
       if (talentOn('advScale')) { rogueGain(1); rogueSay('赶路有获 · 鳞 +1', 1.6); }
-      r.stage++; r.cast = 0; r.prog = 0; r.pavHealed = false; r.freeSlipUsed = {};
+      r.stage++; r.cast = 0; r.prog = 0; r.pavHealed = false; r.freeSlipUsed = {}; r.bossRetry = 0; /* hotfix6：换更重置记仇 */
       /* hotfix2：赊账牌——下趟开局扣 2 鳞（clamp ≥ -3） */
       if (rogueHas('credit')) r.got = Math.max(-3, r.got - 2);
       rogueTideEnter(r.stage); // 2a-2a：换更洗一次鱼汛
@@ -10859,7 +10859,7 @@ const SceneArt = (() => {
           disabled: !r.relics.length, onClick: rogueFold }
       ],
       foot: [
-        { label: final ? `迎战关底「${r.bossIntel ? wBossName() : '水底黑影'}」` : `继续赶路 · ${rogueStage(r.stage + 1).watch}·${rogueStage(r.stage + 1).name}`, cls: 'primary', onClick: advance }, // 2a-2a：下一程名按主线 or 变体；2a-2b：关底名按情报——没买情报只见「水底黑影」
+        { label: final ? `迎战关底「${r.bossIntel ? wBossName() : '水底黑影'}」` : `继续赶路 · ${rogueStage(r.stage + 1).watch}·${rogueStage(r.stage + 1).name}`, cls: 'primary', note: (final && r.bossRetry ? `它记仇了 · 体力 +${Math.round(((Rogue.bossAnger() || 1) - 1) * 100)}%` : ''), onClick: advance }, // 2a-2a：下一程名按主线 or 变体；2a-2b：关底名按情报——没买情报只见「水底黑影」；hotfix6：记仇层数明示
         { label: `跳过歇脚亭 · 鳞 +${skipGain}`, onClick: skip }
       ]
     });
@@ -11251,6 +11251,8 @@ const SceneArt = (() => {
     }
     else if (rogueHas('rope') && !rogueRun.ropeUsed) { rogueRun.ropeUsed = true; rogueSay('红绳系命——线保住了', 2); }
     else rogueRun.lines--;
+    /* hotfix6：守主记仇——每打输一次，重试时守主体力 +12%（封顶 +60%）；换更重置 */
+    if (e.kind === 'boss') { rogueRun.bossRetry = (rogueRun.bossRetry || 0) + 1; rogueSay(`水底的黑影记住你了（第 ${rogueRun.bossRetry} 次）`, 2.2); }
     /* 2a-1：关底落败题字（覆盖失手长句） */
     if (e.kind === 'boss') showBanner(bossQuote('lose'), '', 2.4, 'bad');
     if (navigator.vibrate) navigator.vibrate(120);
@@ -11504,6 +11506,8 @@ const SceneArt = (() => {
   const Rogue = {
     get on() { return rogueOn; }, get run() { return rogueRun; }, get enc() { return rogueEnc; },
     surgeK: () => (rodIs('soft') ? 0.85 : 1), pavilion: roguePavilion, raw: () => rogueRun,
+    /* hotfix6：守主记仇——重试时体力乘区（hookFish 读取） */
+    bossAnger: () => (rogueRun && rogueRun.bossRetry ? Math.min(1.6, 1 + 0.12 * rogueRun.bossRetry) : 1),
     meta: () => RM, has: rogueHas, hints, capMod, reelMul, limFor, warnBonus, perfectBonus, windowMul,
     /* 2a-2b：假口乘区——天象「雾重」×1.5；Boss 变体「墨蛟王」（假口多）关底战 ×1.6；主引擎 makeBobPlan 读取 */
     fakeMul() { const r = rogueRun; if (!r) return 1; let m = 1; if (r.w_omen === 'wuzhong') m *= 1.5; if (rogueEnc && rogueEnc.kind === 'boss' && r.w_boss === 'mojiao') m *= 1.6; return m; },
