@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- ============================================================
-  雾汀垂钓 v13-wip-batch2（第二批合并版：2a-1/2a-1b + 2a-2a 四更雷泽·沉舟险路变体·鱼汛洗牌·夜市摆货洗牌 + 2b-A 主动技能四种·竿三选一 + 2b-B 天气氛围包·三轨音频）
+  雾汀垂钓 v13-wip-batch2 + hotfix4（真机 1225 第二轮战报：① 沉影「第 3 选项死循环」——丢鱼后 offerKey 重掷，不再原地打转；② 「左手管线｜右手管竿」改为每局大开局只提示一次；③ 咬口放缓 + 近抛鱼体力小幅缓解；④ 非 Boss 转向 / 甩头 / 冲刺的方向翻转加 1.15s 冷却，不再连回变；⑤ 新增「起鱼」组合技——鱼乏了拉到岸边斜向上时，右手快上拽（键盘 W / ↑）把它拽出湖面）
   本版由嘎啦妈三方合并（祖先 = 2a-1b 版）：合并处 5 个，逐一手工合，见 notes/v13-合并报告-batch2.md
   前批 v13-wip-batch2a1b（一夜三更·潮起 第一批 + hotfix1/2 + hotfix3：方向提示分家 / 减速降频 / 夜市库存 + 2a-1：难度三刀 / 选择瘦身 / 三更→五更 / 大肥鱼文案奇物拼入 + 2a-1b：雷击迁回四更 / 引雷针·旧水靴回池 / 黑圆盘抓虫〔flash 类名撞车〕）
   基线：雾汀垂钓-v12.13(游戏馆同款).html
@@ -6273,6 +6273,13 @@ const SceneArt = (() => {
         fireSteerPulse(Math.sign(dx), v > 0.7 ? 1.2 : v > 0.3 ? 1 : 0.6); // v12.7：快甩重、慢带轻
         rod.x0 = rod.x; rod.t0 = performance.now();
       }
+      /* hotfix4：起鱼组合技——窗口内右手快上拽（纵向 >55px 且纵向占优）触发起鱼；窗口外清基线 */
+      const F = fight;
+      if (F && F.liftWin && !F.ch) {
+        if (rod.liftBase === undefined) rod.liftBase = rod.y;
+        const dyl = rod.y - rod.liftBase, dxl = Math.abs(dx);
+        if (dyl < -55 && Math.abs(dyl) > dxl) { rod.liftBase = undefined; doLiftLand(); }
+      } else rod.liftBase = undefined;
     } else if (!ptrId) ctrl.touchSteer = 0;
     /* 鱼乏力时左手连点：每次重新按下摇进一截 */
     const F = fight;
@@ -6287,6 +6294,7 @@ const SceneArt = (() => {
   function padReset() { if (layout.touch) press.down = false; ctrl.padSlack = ctrl.padReel = false; ctrl.touchSteer = 0; }
   const cue = document.createElement('div');
   cue.className = 'fish-cue';
+  let coachLrDone = false; // hotfix4：「左手管线｜右手管竿」每局大开局只提示一次（rogueStartRun 重置）
   function act(F, mode, dur, jolt = 0) {
     enterMode(F, mode, archOf(F.sp), behavOf(F.sp));
     if (mode !== 'jump') F.modeDur = dur;
@@ -6321,7 +6329,7 @@ const SceneArt = (() => {
     if (!F.lastStand && F.t > (Rogue.on ? 5 : 3) && F.dist < F.distStart * 0.2) { F.lastStand = true; warn(F, 'burst'); return; }
     if (F.t < (F.hbNext || (Rogue.on ? 5 : 3)) || F.mode === 'jump') return;
     /* v13-wip-hotfix3：抖身（jitter）冷却 2.2~3.2s → 肉鸽 3.0~4.2s；主玩法原值不动 */
-    if (h === 'jitter') { F.surgeDir = F.surgeDir < 0 ? 1 : -1; act(F, 'turn', 0.7); F.telegraph = 0; F.hbNext = F.t + (Rogue.on ? rand(3.0, 4.2) : rand(2.2, 3.2)); }
+    if (h === 'jitter') { if (F.t - (F.lastFlip || -9) >= 1.15 || !Rogue.on || (Rogue.enc && Rogue.enc.kind === 'boss')) { F.surgeDir = F.surgeDir < 0 ? 1 : -1; F.lastFlip = F.t; } act(F, 'turn', 0.7); F.telegraph = 0; F.hbNext = F.t + (Rogue.on ? rand(3.0, 4.2) : rand(2.2, 3.2)); } /* hotfix4：jitter 掉头同吃翻转冷却 */
     else warn(F, h);
   }
   function criticalChoice(F) {
@@ -6370,7 +6378,8 @@ const SceneArt = (() => {
     const msg = out ? '线快到底了 · 快收线！'
       : pre && !w ? `⚠ ${pre}`
       : F.overload && F.t < 4.5 ? '鱼竿太软！张力涨得快，记得升级鱼竿'
-      : layout.touch && F.t < 3 ? '左手管线｜右手管竿'
+      : F.liftWin ? (layout.touch ? '到岸边了 · 右手快上拽，起鱼！' : '到岸边了 · W / ↑ 快拽，起鱼！') /* hotfix4：起鱼组合技 */
+      : layout.touch && F.t < 3 && !coachLrDone ? (coachLrDone = true, '左手管线｜右手管竿') /* hotfix4：每局大开局只提示一次 */
       : w ? (w.h === 'sink' || w.h === 'leap' ? '！要发力 · 放线' : `！要往 ${arrow(w.dir)} 冲`)
       : F.t < (F.praise || 0) ? '顶住了！'
       : F.mode === 'rest' ? '连点收！'
@@ -6655,7 +6664,7 @@ const SceneArt = (() => {
     const B = behavOf(sp);
     const doff = depthOffsetFor(snap.depth, p);
     const hy = rig.by + doff;
-    const arrive = clamp(rand(1.5, 2.8) + (snap.zone === 2 ? 0.5 : 0) + (snap.zone === 0 ? -0.25 : 0) + sp.tier * 0.14 + (snap.bait === 'scent' ? -0.2 : 0), 0.95, 4.6);
+    const arrive = clamp(rand(1.5, 2.8) + (snap.zone === 2 ? 0.5 : 0) + (snap.zone === 0 ? -0.25 : 0) + sp.tier * 0.14 + (snap.bait === 'scent' ? -0.2 : 0), 1.3, 4.6); /* hotfix4：咬口下限 0.95 → 1.3s，别一落水就咬 */
     const side = Math.random() < 0.32 ? -1 : 1;
     const startX = clamp(rig.bx + side * rand(200, 320), 470, W - 70);
     const startY = clamp(hy + rand(-24, 56), 440, 712);
@@ -6872,7 +6881,9 @@ const SceneArt = (() => {
     const rodLv = curUp().rod;
     const lim = Rogue.on ? Rogue.limFor(sp, roll.kg) : rodLimitInfo(rodLv, sp, roll.kg);
     const staMul = 0.78 + 0.28 * lim.diffEff;
-    const staminaMax = B.f.sta * staMul;
+    /* hotfix4：近抛缓解——真机 1225「抛得近反而难钓」：线短容错小，100 内鱼体力 -18%，到 230 线性归零 */
+    const nearRelief = dist0 < 230 ? 0.82 + 0.18 * clamp((dist0 - 100) / 130, 0, 1) : 1;
+    const staminaMax = B.f.sta * staMul * nearRelief;
     fight = {
       sp, roll, t: 0, len, quality, hookQ: q,
       rodLv, rodTier: lim.tier.name, weightRatio: lim.weightRatio,
@@ -6892,6 +6903,7 @@ const SceneArt = (() => {
       minLine: 118, maxLine: ar.distMax + 70,
       mode: 'calm', modeT: 0, modeDur: rand(0.9, 1.6), surgeDir: Math.random() < 0.5 ? -1 : 1,
       telegraph: 0, jumpT: 0, jumpDur: 0, airY: 0,
+      liftWin: false, liftLand: false, liftLock: 0, /* hotfix4：起鱼组合技 */
       rot: 0.05, facing: -1, dirX: 0.9, mouthX: hp.x, mouthY: hp.y,
       surfY: cast.y1, p: cast.p,
       rodDir: 0, reeling: false, slacking: false, surge: false, surgeAmt: 0,
@@ -7171,20 +7183,22 @@ const SceneArt = (() => {
   function enterMode(F, m, A, B) {
     const st = F.stamina / F.staminaMax;
     const d = F.diffEff || 1;
+    /* hotfix4（真机 1225「连回变太快」）：非 Boss 翻转方向加 1.15s 冷却——冷却期内沿用旧方向，不再左右横跳；Boss 保持原手感 */
+    const canFlip = !(Rogue.on && !(Rogue.enc && Rogue.enc.kind === 'boss')) || F.t - (F.lastFlip || -9) >= 1.15;
     F.mode = m; F.modeT = 0; F.telegraph = 0;
     if (F.modeCounts) F.modeCounts[m] = (F.modeCounts[m] || 0) + 1;
     /* v13-wip-hotfix3：连冲计数（surgeRun）——转向 / 甩身不打断连冲，休息 / 游动 / 下潜 / 跃水清零 */
     if (m === 'surge') F.surgeRun = (F.surgeRun || 0) + 1; else if (m !== 'turn' && m !== 'shake') F.surgeRun = 0;
     const tiredK = 0.45 + 0.55 * st;
     if (m === 'surge') {
-      F.surgeDir = Math.random() < 0.5 ? -1 : 1;
+      if (canFlip) { F.surgeDir = Math.random() < 0.5 ? -1 : 1; F.lastFlip = F.t; } /* hotfix4：冷却内沿用旧方向 */
       F.surge = true;
       F.modeDur = rand(0.7, 1.2) * A.surgeDurMul * tiredK * (0.88 + 0.14 * d);
       Sound.sfx.surge();
       spawnSplash(clamp(F.fx, 540, W - 140), F.surfY, 0.9);
       addRipple(F.fx, F.surfY, 16, 92, 0.5, 1.1, 2.2);
     } else if (m === 'shake') {
-      F.surgeDir = Math.random() < 0.5 ? -1 : 1;
+      if (canFlip) { F.surgeDir = Math.random() < 0.5 ? -1 : 1; F.lastFlip = F.t; } /* hotfix4 */
       F.surge = true;
       F.modeDur = rand(0.45, 0.8) * tiredK * (0.85 + 0.18 * d);
       Sound.sfx.turnWarn();
@@ -7196,7 +7210,8 @@ const SceneArt = (() => {
     } else if (m === 'turn') {
       F.modeDur = rand(0.7, 1.2) * tiredK;
       F.telegraph = Rogue.on ? 0.34 + Rogue.warnBonus() * 0.55 : 0.34;
-      F.turnTo = -F.surgeDir;
+      F.turnTo = canFlip ? -F.surgeDir : F.surgeDir; /* hotfix4：冷却内不掉头 */
+      if (canFlip) F.lastFlip = F.t;
       Sound.sfx.turnWarn();
       addRipple(F.fx, F.surfY, 8, 46, 0.4, 0.7, 1.8);
     } else if (m === 'jump') {
@@ -7468,6 +7483,9 @@ const SceneArt = (() => {
     if (F.escapeT > 2.3) { failCatch('escape'); return; }
     if (F.snagT > 2.4) { failCatch('snag'); return; }
     }
+    /* hotfix4：起鱼组合技窗口——鱼乏（体力 <42%）且拉到岸边一带（距岸 80 内）、不在跃水：右手快上拽 / W·↑ 把它拽出湖面 */
+    F.liftWin = (F.stamina / F.staminaMax) < 0.42 && F.dist <= ar.landDist + 80 && F.mode !== 'jump';
+    if (!F.liftWin) { F.liftLock = Math.max(0, (F.liftLock || 0) - dt); }
     if (F.dist <= ar.landDist) {
       if (F.stamina / F.staminaMax < 0.5) { startLanding(); return; }
       // 到岸边还有一口气：最后一搏（极耗体力，也耗钩口，撑不了太久）
@@ -7530,15 +7548,29 @@ const SceneArt = (() => {
     hideBannerSoon(2000);
     returnT = 0; returnDur = reason === 'snap' ? 0.95 : 0.7;
     gotoState('returning');
-    if (Rogue.on) { Rogue.clearInput(); Rogue.onFail(reason, fromWait); }
+    if (Rogue.on) Rogue.onFail(reason, fromWait);
   }
   function hideBannerSoon() { /* 由横幅自己的计时器收起 */ }
+  /* hotfix4：起鱼组合技——窗口内右手快上拽 / W·↑ 触发，直接进入上岸流程（带专属水花与朱印） */
+  function doLiftLand() {
+    const F = fight;
+    if (!F || state !== 'fight' || !F.liftWin || (F.liftLock || 0) > 0 || F.ch) return;
+    F.liftLock = 1.2; F.liftLand = true;
+    F.stamina = Math.min(F.stamina, F.staminaMax * 0.3);
+    spawnSplash(F.fx, F.surfY, 1.4);
+    addRipple(F.fx, F.surfY, 18, 110, 0.55, 1.2, 2.4);
+    Sound.sfx.splash(1);
+    if (navigator.vibrate) navigator.vibrate([35, 25, 55]);
+    startLanding();
+  }
 
   function startLanding() {
     const F = fight; if (!F) return;
     const sp = F.sp;
     /* v13-wip-hotfix3：上岸瞬间清掉方向提示与遗留闪现词，不压渔获面板 */
     clearSteerCue(); clearFlashBig();
+    /* hotfix4：起鱼组合技上岸——额外水花 + 朱印，观感区别于普通拉上岸 */
+    if (F.liftLand) { F.liftLand = false; spawnSplash(318, 548, 1.5); addRipple(318, 548, 20, 120, 0.55, 1.25, 2.6); showBanner('一拽起鱼！', '瞅准它乏了，往空处斜里一提', 1.8, 'rare'); if (navigator.vibrate) navigator.vibrate([40, 30, 60]); }
     landing = {
       t: 0, dur: 1.18, sp, roll: F.roll, quality: F.quality,
       x0: F.fx, y0: F.fy, sx: 560, sy: 548, ex: 318, ey: 494,
@@ -8284,7 +8316,7 @@ const SceneArt = (() => {
         c.stroke();
       }
       if (!dead && cur.snow > 0.02) { // 雪：慢速飘落带左右摆
-        const n = Math.min(SNOW_MAX, Math.round(cur.snow * SNOW_MAX * 1.3 * (sky && sky.snow ? 1.25 : 1))); // 防寒露天象放大后超过固定粒子池长度
+        const n = Math.round(cur.snow * SNOW_MAX * 1.3 * (sky && sky.snow ? 1.25 : 1));
         frostEdge(c, vw, HZ, Math.min(1, cur.snow + (sky && sky.snow ? 0.3 : 0)));
         for (let i = 0; i < n; i += step) {
           const p = poolSnow[i];
@@ -9140,6 +9172,7 @@ const SceneArt = (() => {
     if (k === ' ' || k === 'Spacebar') e.preventDefault();
     if (e.repeat) return;
     if (Rogue.on && Rogue.key(e, k)) return;
+    if (fight && fight.liftWin && (k === 'w' || k === 'W' || k === 'ArrowUp')) { doLiftLand(); return; } /* hotfix4：键盘起鱼（主玩法同样可用） */
     if (k === 'm' || k === 'M') { toggleSound(); return; }
     if (k === 'f' || k === 'F') { toggleFullscreen(); return; }
     if (modal) {
@@ -10171,6 +10204,7 @@ const SceneArt = (() => {
   }
   function rogueStartRun() {
     RM.runs++; rogueSave();
+    coachLrDone = false; // hotfix4：大开局重新教一次「左手管线｜右手管竿」
     /* v11：线给足容错；run 内旗标（奇遇 / 商店 / 临时增益）都在这
        v13：prog=更进度条；talents=当局天赋（亭里抽）；pavHealed=本站线恢复已用 */
     rogueRun = { stage: 0, cast: 0, prog: 0, lines: rogueStartLines(), relics: [], chain: 0, got: 0,
@@ -10178,8 +10212,7 @@ const SceneArt = (() => {
       bossIntel: false, angerBoss: false, slowbolt: false,
       /* hotfix2 新增：successStreak 连竿计数 / potBet 赌鳞罐 / zhenUsed 镇湖石每趟一次 / fromGreedy 贪水标记 */
       successStreak: 0, potBet: false, zhenUsed: false, fromGreedy: false, fromGreedyPend: false,
-      talents: [], skills: [], skillCd: {}, rod: null, bloodAcc: 0, pavHealed: false, inPav: false,
-      pavUsed: false, pavGrowthUsed: false, pavShopUsed: false, firstRarePend: false, freeSlipUsed: {},
+      talents: [], skills: [], skillCd: {}, rod: null, bloodAcc: 0, pavHealed: false, inPav: false, firstRarePend: false, freeSlipUsed: {},
       /* 2a-2a 新增局内状态（不进局外存档；缺省即空 = 主线 / 无鱼汛）：variants = 险路水面变体标记；tides = 每更鱼汛 { boom, gone } */
       variants: {}, tides: {},
       /* 2a-2b 新增局内状态（不进局外存档）：w_omen = 天象；w_boss = 关底 Boss 变体；ev_* = 开局事件旗标 */
@@ -10529,14 +10562,12 @@ const SceneArt = (() => {
     rogueEnc = null;
     if (!r.stock || !r.shelf) rogueRestock();
     const stock = r.stock, pool = relicPool();
-    const pavilionShopLocked = !!(r.inPav && r.pavShopUsed);
     /* hotfix2：赊账牌——夜市购买判定放宽；hotfixF（F2）：赊账总额上限 w_TUNE.creditCap（有牌吃满 −6，无牌 −3）；
        2a-2b：开局事件赊账——欠账（got < 0）还清前不能买夜市，结算不为负口径不变 */
     const canAfford = (c, raw) => r.got >= 0 && r.got - shopCost(c, raw) >= w_creditFloor();
     const buy = (k, cost, fn, raw) => {
-      if (pavilionShopLocked || (r.inPav && r.pavShopUsed) || !(stock[k] > 0) || !canAfford(cost, raw)) return;
+      if (!(stock[k] > 0) || !canAfford(cost, raw)) return;
       stock[k]--; r.got -= shopCost(cost, raw); Sound.sfx.coin();
-      if (r.inPav) { r.pavShopUsed = true; r.pavUsed = true; }
       /* 2a-1：双市——每夜程首次进夜市的摊子，第一件 6 折、其余 +2 鳞；离店即记已用 */
       if (rogueHas('twonight') && !r.twonightUsed) r.twonightBought = true;
       fn(); rogueShop();
@@ -10548,7 +10579,7 @@ const SceneArt = (() => {
     const addTens = n => { r.tensionNext = Math.min(SHOP_CAP, (r.tensionNext || 0) + n); };
     /* 统一商品条目：售罄 → 「已售罄」；叠加上限 → 「喝不动了」（松）/「绷不住了」（紧）；都不中才可买 */
     const mk = (k, label, note, base, ico, block, fn, raw) => {
-      const why = pavilionShopLocked ? '本亭已买过' : sold(k) ? '已售罄' : block;
+      const why = sold(k) ? '已售罄' : block;
       return { key: k, label, note: why || note, cost: why ? '' : `${shopCost(base, raw)} 鳞`, ico, cls: why ? 'sold' : '', // 2a-2a：条目带库存 key，供摆货洗牌按 r.shelf 过滤
         disabled: !!why || !canAfford(base, raw), onClick: () => buy(k, base, fn, raw) };
     };
@@ -10561,7 +10592,7 @@ const SceneArt = (() => {
     };
     rogueOpenLayer('shop', {
       title: '夜市 · 水畔小贩',
-      sub: `腰里 <b>${r.got}</b> 鳞${r.got < 0 ? `（欠着 ${-r.got} 鳞——先还清才买得了货）` : ''}${pavilionShopLocked ? ' · 本亭已买过一件' : ''} —— 「客官，夜里水急，备点保命的。」<br>${buildTip(r)}`,
+      sub: `腰里 <b>${r.got}</b> 鳞${r.got < 0 ? `（欠着 ${-r.got} 鳞——先还清才买得了货）` : ''} —— 「客官，夜里水急，备点保命的。」<br>${buildTip(r)}`,
       items: rogueShelfItems([ // 2a-2a：摆货洗牌——全量商品表照旧生成，再按 r.shelf 过滤摆出
         /* hotfixF（F2）：整体 ×1.5——note 里写新标价；奇物 / 高价货走 raw 实价 */
         mk('line', '一轴线', '补一条命 · 5 鳞', 3, '线', r.lines >= 7 ? '线囊已满' : '', () => { r.lines++; rogueSay('线囊又沉了一分', 1.6); }),
@@ -10656,6 +10687,8 @@ const SceneArt = (() => {
         label: '收拾一下', cls: 'primary wide', ico: '整', onClick: () => {
           rogueEnc = null;
           if (r.cast < 3) r.cast++;
+          /* hotfix4：丢鱼后重掷水面三选一——cast 已 ≥3 时不再原地出同一张面板（真机 1225「第 3 选项死循环」） */
+          r.offerKey = null;
           rogueSpots();
         }
       }],
@@ -10716,16 +10749,13 @@ const SceneArt = (() => {
   function rogueSkillDraw() {
     const r = rogueRun;
     if (!rogueOn || !r) { rogueHub(); return; }
-    if (r.inPav && r.pavGrowthUsed) { roguePavilion(); return; }
     const opts = Object.keys(R_SKILLS).filter(id => !(skillOf(id) && skillOf(id).lv >= 3)).sort(() => Math.random() - 0.5).slice(0, 3);
     const full = r.skills.length >= skillSlots();
     const learn = id => {
       const own = skillOf(id);
       if (own) own.lv++;
       else { if (r.skills.length >= skillSlots()) r.skills.shift(); r.skills.push({ id, lv: 1 }); }
-      r.skillDrawn = true;
-      if (r.inPav) { r.pavGrowthUsed = true; r.pavUsed = true; }
-      Sound.sfx.upgrade(); rogueSay(`习得「${R_SKILLS[id].name}」`, 2); roguePavilion();
+      r.skillDrawn = true; Sound.sfx.upgrade(); rogueSay(`习得「${R_SKILLS[id].name}」`, 2); rogueGrowth();
     };
     rogueOpenLayer('skill', {
       title: '技能 · 三选一', sub: `技能槽 ${r.skills.length}/${skillSlots()}${full ? ' · 槽已满，学新技会换下最早的一个' : ''}`, seal: '技能',
@@ -10736,15 +10766,10 @@ const SceneArt = (() => {
   function rogueRodDraw() {
     const r = rogueRun;
     if (!rogueOn || !r) { rogueHub(); return; }
-    if (r.inPav && r.pavGrowthUsed) { roguePavilion(); return; }
     rogueOpenLayer('rod', {
       title: '换竿 · 三选一', sub: '只在这一夜用，不带走', seal: '换竿',
       items: Object.keys(R_RODS).map(id => ({ label: R_RODS[id].name + (r.rod === id ? '（在手）' : ''), note: R_RODS[id].note, ico: R_RODS[id].name[0], disabled: r.rod === id,
-        onClick: () => {
-          r.rod = id; r.rodPicked = true;
-          if (r.inPav) { r.pavGrowthUsed = true; r.pavUsed = true; }
-          Sound.sfx.upgrade(); rogueSay(`换上「${R_RODS[id].name}」`, 2.4); roguePavilion();
-        } })),
+        onClick: () => { r.rod = id; r.rodPicked = true; Sound.sfx.upgrade(); rogueSay(`换上「${R_RODS[id].name}」`, 2.4); rogueGrowth(); } })),
       foot: [{ label: '不换', onClick: rogueGrowth }]
     });
   }
@@ -10780,7 +10805,6 @@ const SceneArt = (() => {
   function rogueGrowth() {
     const r = rogueRun;
     if (!rogueOn || !r) { rogueHub(); return; }
-    if (r.inPav && r.pavGrowthUsed) { roguePavilion(); return; }
     rogueOpenLayer('growth', {
       title: '成长',
       sub: `天赋抽取为主 · 已在身上 ${r.talents.length} 个 · 只在这一夜生效`,
@@ -10797,15 +10821,12 @@ const SceneArt = (() => {
     if (!rogueOn || !r) { rogueHub(); return; }
     r.inPav = true; rogueEnc = null;
     /* hotfix3（8.0-16）：每更第一次到歇脚亭重新进货（亭内来回不重置；关底打输回同一站也不重置） */
-    if (r.pavStage !== r.stage) {
-      r.pavStage = r.stage; rogueRestock(); r.skillDrawn = false; r.rodPicked = false;
-      r.pavUsed = false; r.pavGrowthUsed = false; r.pavShopUsed = false;
-    }
+    if (r.pavStage !== r.stage) { r.pavStage = r.stage; rogueRestock(); r.skillDrawn = false; r.rodPicked = false; }
     gotoState('idle');
     const S = rogueStage(r.stage); // 2a-2a：四更按主线 or 变体取水面名 / 守主名
     const final = r.stage >= R_STAGES.length - 1; // 2a-1：关底在最后一更（五更）尽头
     const thr = stageThr(r.stage);
-    const skipGain = r.pavUsed ? 0 : (talentOn('skipDouble') ? 4 : 2);
+    const skipGain = talentOn('skipDouble') ? 4 : 2;
     const advance = () => {
       r.inPav = false;
       if (final) { rogueStartEncounter('boss'); return; }
@@ -10818,11 +10839,7 @@ const SceneArt = (() => {
       rogueSay(hostLine('go'), 2.2); // 2a-1：亭主「赶路」台词
       rogueSpots();
     };
-    const skip = () => {
-      if (!r.pavUsed) { rogueGain(skipGain); Sound.sfx.coin(); rogueSay(`跳过歇脚亭 · 鳞 +${skipGain}`, 1.8); }
-      else rogueSay('本亭已经用过，直接赶路不再得鳞', 1.8);
-      advance();
-    };
+    const skip = () => { rogueGain(skipGain); Sound.sfx.coin(); rogueSay(`跳过歇脚亭 · 鳞 +${skipGain}`, 1.8); advance(); };
     rogueOpenLayer('pav', {
       title: `歇脚亭 · ${S.watch}${final ? '尽头' : '已过'}`,
       sub: `线 ${r.lines} · 本趟鳞片 ${r.got} · 更进度 ${Math.min(r.prog || 0, thr)}/${thr}<br>「${hostLine(final ? 'boss' : 'welcome', r.stage)}」`,
@@ -10830,16 +10847,16 @@ const SceneArt = (() => {
       items: [
         { label: '线恢复', note: r.pavHealed ? '这一站已经补过了' : '鱼线全部补回', ico: '线',
           disabled: r.pavHealed || r.lines >= rogueStartLines(), keepOpen: true,
-          onClick: () => { r.lines = rogueStartLines(); r.pavHealed = true; r.pavUsed = true; Sound.sfx.upgrade(); rogueSay(hostLine('heal'), 2.2); roguePavilion(); } },
-        { label: '夜市', note: r.pavShopUsed ? '本亭已买过' : '本亭最多买一件', ico: '市', disabled: !!r.pavShopUsed, onClick: () => rogueShop() },
+          onClick: () => { r.lines = rogueStartLines(); r.pavHealed = true; Sound.sfx.upgrade(); rogueSay(hostLine('heal'), 2.2); roguePavilion(); } },
+        { label: '夜市', note: '水畔小贩也在此歇脚', ico: '市', onClick: () => rogueShop() },
         /* 2a-1：天赋 / 技能 / 竿三合一的「成长」格 */
-        { label: '成长', note: r.pavGrowthUsed ? '本亭已用过' : `本亭限用一次 · 已有 ${r.talents.length} 个`, ico: '长', disabled: !!r.pavGrowthUsed, onClick: rogueGrowth },
+        { label: '成长', note: `天赋抽取 · 已有 ${r.talents.length} 个`, ico: '长', onClick: rogueGrowth },
         { label: '奇物折鳞', note: r.relics.length ? '不要的奇物折成鳞片（2~6 鳞）' : '身上没有奇物可折', ico: '折',
           disabled: !r.relics.length, onClick: rogueFold }
       ],
       foot: [
         { label: final ? `迎战关底「${r.bossIntel ? wBossName() : '水底黑影'}」` : `继续赶路 · ${rogueStage(r.stage + 1).watch}·${rogueStage(r.stage + 1).name}`, cls: 'primary', onClick: advance }, // 2a-2a：下一程名按主线 or 变体；2a-2b：关底名按情报——没买情报只见「水底黑影」
-        { label: r.pavUsed ? '直接赶路 · 本亭已用过（无鳞奖励）' : `跳过歇脚亭 · 鳞 +${skipGain}`, onClick: skip }
+        { label: `跳过歇脚亭 · 鳞 +${skipGain}`, onClick: skip }
       ]
     });
   }
@@ -10858,7 +10875,6 @@ const SceneArt = (() => {
         label: t.name, note: t.desc, ico: t.name.slice(0, 1),
         onClick: () => {
           r.talents.push(t.id);
-          if (r.inPav) { r.pavGrowthUsed = true; r.pavUsed = true; }
           if (t.id === 'firstRare') r.firstRarePend = true;
           Sound.sfx.upgrade();
           rogueSay(`天赋入手：「${t.name}」`, 2);
@@ -10877,7 +10893,6 @@ const SceneArt = (() => {
       label: RELICS[k][0], note: `${RELICS[k][1]}`, cost: `折 +${foldVal(k)} 鳞`, ico: RELIC_ICO[k],
       onClick: () => {
         r.relics.splice(i, 1);
-        if (r.inPav) r.pavUsed = true;
         r.got += foldVal(k);
         Sound.sfx.coin();
         rogueSay(`「${RELICS[k][0]}」折成了 ${foldVal(k)} 片鳞——「${hostLine('fold')}」`, 2.4); // 2a-1：亭主折鳞台词
@@ -11327,28 +11342,15 @@ const SceneArt = (() => {
     rogueBarAcc -= dt;
     if (rogueBarAcc <= 0) { rogueBarAcc = 0.15; rogueRefreshBar(); }
     const e = rogueEnc;
-    if (!e || !rogueRun || rogueLayer || modal) return;
-    /* F16①：断线结算保险。
-       正常路径 failCatch 会先进入 returning，动画结束后回 idle；若任何异常分支只写入 e.lost
-       却漏掉 returning / 清理，状态可能残留在 fight / hookset。这里兜底清理并放行结算，
-       不打断正常 returning 动画，也不重复处理已经打开的失手面板。 */
-    if (e.lost && ['waiting', 'hookset', 'fight', 'charging', 'casting'].includes(state)) {
-      rogueClearInput();
-      fight = null; wait = null; landing = null; cast = null; flee = null; retRig = null;
-      rig.visible = false; rig.alpha = 1; rig.flight = false; rig.sink = 0;
-      el.fightHud.classList.remove('surge', 'dive', 'jump', 'shake', 'steerL', 'steerR', 'alert');
-      rogueHideFlash();
-      gotoState('idle');
-    }
-    if (state !== 'idle') return;
-    if (e.lost && !e.lossHandled) {
-      e.lossHandled = true;
+    if (!e || !rogueRun || rogueLayer || modal || state !== 'idle') return;
+    if (e.lost) {
       if (rogueRun.lines <= 0) { rogueEnc = null; rogueEnd(false); }
       else rogueLoseScreen(ROGUE_LOSE[e.reason] || '脱钩了');
     }
   }
   function key(e, k) {
     if (!rogueOn) return false;
+    if (fight && fight.liftWin && (k === 'w' || k === 'W' || k === 'ArrowUp')) { doLiftLand(); return true; } /* hotfix4：键盘起鱼 */
     if (k === 'f' || k === 'F') return false;
     if (rogueLayer) {
       if (k === 'Escape') { if (rogueLayerKind === 'hub') exit(); return true; }
@@ -11493,7 +11495,6 @@ const SceneArt = (() => {
     surgeCap(F) { const e = rogueEnc; return e && e.kind === 'boss' ? (e.bossStage || 1) : 2; },
     setupFight, takeSp, fightTick, onFail, onLanding, key, tick, blocksInput,
     enter, exit, hub: rogueHub, startRun: rogueStartRun, startEncounter: rogueStartEncounter, spots: rogueSpots, pick: roguePick, end: rogueEnd,
-    clearInput: rogueClearInput,
     shop: rogueShop, event: rogueEvent, relicPool,
     /* v13：歇脚亭 / 天赋 / 折鳞 / 皮肤 */
     pavilion: roguePavilion, talentDraw: rogueTalentDraw, fold: rogueFold, wardrobe: rogueWardrobe, growth: rogueGrowth,
@@ -11660,7 +11661,7 @@ const SceneArt = (() => {
 })();
 </script>
 <style>
-html, body { overscroll-behavior: none; touch-action: manipulation; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+html, body { overscroll-behavior: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .j-grid, .shop-scroll, .help-list, .quick-steps, .j-detail, .j-body, .catch-panel { overscroll-behavior: contain; }
 </style>
 <script>
@@ -11673,9 +11674,7 @@ html, body { overscroll-behavior: none; touch-action: manipulation; -webkit-touc
 (function () {
   const stop = e => { if (e.cancelable) e.preventDefault(); };
   ['gesturestart', 'gesturechange', 'gestureend', 'dblclick', 'contextmenu', 'selectstart', 'dragstart'].forEach(t => document.addEventListener(t, stop, { passive: false }));
-  /* 第二根手指落下时就取消手势，不等 pinch 已经开始；单指滚动交给面板自身处理。 */
-  document.addEventListener('touchstart', e => { if (e.touches.length > 1) stop(e); }, { passive: false, capture: true });
-  document.addEventListener('touchmove', e => { if (e.touches.length > 1) stop(e); }, { passive: false, capture: true });
+  document.addEventListener('touchmove', e => { if (e.touches.length > 1) stop(e); }, { passive: false });
   document.addEventListener('wheel', e => { if (e.ctrlKey) stop(e); }, { passive: false });
   const playing = () => { const st = document.getElementById('stage'); return !!st && st.dataset.screen === 'play'; };
   window.addEventListener('beforeunload', e => { if (playing()) { e.preventDefault(); e.returnValue = ''; } });
