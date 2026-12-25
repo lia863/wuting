@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- ============================================================
-  雾汀垂钓 v13-wip-batch2 + hotfix4/5（hotfix5 真机 1225 第三轮：① 水畔小贩随机摆摊——新面板 35% 出摊，歇脚亭夜市保底不变；② 每更鱼池扩容——小/大/奇各 2~3 种随机，不再整夜同一种鱼；③ 肉鸽鱼显示加大——普通 ×1.28、守主再 ×1.1，纯视觉）
+  雾汀垂钓 v13-wip-batch2 + hotfix4~7（hotfix7 真机 1225 第四轮：奇物过热止血——凡品自动入手也吃「每更 2 次」上限（月圆 1 次），超出一律折 3 鳞；一局奇物从 40+ 压到 ≤10 上下。hotfix6：守主记仇——打输重试体力 +12%/次封顶 +60%，换更重置，亭内明示）
   hotfix4（真机 1225 第二轮战报：① 沉影「第 3 选项死循环」——丢鱼后 offerKey 重掷，不再原地打转；② 「左手管线｜右手管竿」改为每局大开局只提示一次；③ 咬口放缓 + 近抛鱼体力小幅缓解；④ 非 Boss 转向 / 甩头 / 冲刺的方向翻转加 1.15s 冷却，不再连回变；⑤ 新增「起鱼」组合技——鱼乏了拉到岸边斜向上时，右手快上拽（键盘 W / ↑）把它拽出湖面）
   本版由嘎啦妈三方合并（祖先 = 2a-1b 版）：合并处 5 个，逐一手工合，见 notes/v13-合并报告-batch2.md
   前批 v13-wip-batch2a1b（一夜三更·潮起 第一批 + hotfix1/2 + hotfix3：方向提示分家 / 减速降频 / 夜市库存 + 2a-1：难度三刀 / 选择瘦身 / 三更→五更 / 大肥鱼文案奇物拼入 + 2a-1b：雷击迁回四更 / 引雷针·旧水靴回池 / 黑圆盘抓虫〔flash 类名撞车〕）
@@ -10458,21 +10458,23 @@ const SceneArt = (() => {
     const full = relicPool().filter(k => relicTier(k) >= (minTier || 0));
     if (!full.length) { rogueSpots(); return; }
     const after = () => { if (r.extraPick > 0) { r.extraPick--; roguePick('再挑一件', '', minTier); } else rogueSpots(); };
+    /* hotfix7（真机 1225「一局 40 多件奇物」）：凡品自动入手也吃每更上限——上限统一 2 次/更（月圆 1 次），超出一律折 3 鳞 */
+    const hi = full.filter(k => relicTier(k) >= 1);
+    r.pickPop = r.pickPop || {};
+    const popCap = r.w_omen === 'yueyuan' ? 1 : 2; // 2a-2b：天象「月圆」——奇物每更只 1 次
+    if ((r.pickPop[r.stage] || 0) >= popCap) {
+      r.got += 3; Sound.sfx.coin();
+      rogueSay('奇物带不动了 · 折作 3 鳞', 2);
+      after(); return;
+    }
+    r.pickPop[r.stage] = (r.pickPop[r.stage] || 0) + 1;
     const roll = full[Math.floor(Math.random() * full.length)];
     if (relicTier(roll) === 0) {
       rogueGrant(roll);
       rogueSay(`入手 · ${RELICS[roll][0]}`, 2);
       after(); return;
     }
-    const hi = full.filter(k => relicTier(k) >= 1);
-    r.pickPop = r.pickPop || {};
-    const popCap = r.w_omen === 'yueyuan' ? 1 : 2; // 2a-2b：天象「月圆」——奇物弹窗每更只 1 次
-    if (!hi.length || (r.pickPop[r.stage] || 0) >= popCap) {
-      r.got += 3; Sound.sfx.coin();
-      rogueSay('奇物挑腻了 · 折作 3 鳞', 2);
-      after(); return;
-    }
-    r.pickPop[r.stage] = (r.pickPop[r.stage] || 0) + 1;
+    if (!hi.length) { r.got += 3; Sound.sfx.coin(); rogueSay('奇物挑腻了 · 折作 3 鳞', 2); after(); return; }
     for (let i = hi.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1)), t = hi[i]; hi[i] = hi[j]; hi[j] = t;
     }
