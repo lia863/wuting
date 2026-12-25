@@ -1,6 +1,7 @@
 <!doctype html>
 <!-- ============================================================
-  雾汀垂钓 v13-wip-batch2 + hotfix4（真机 1225 第二轮战报：① 沉影「第 3 选项死循环」——丢鱼后 offerKey 重掷，不再原地打转；② 「左手管线｜右手管竿」改为每局大开局只提示一次；③ 咬口放缓 + 近抛鱼体力小幅缓解；④ 非 Boss 转向 / 甩头 / 冲刺的方向翻转加 1.15s 冷却，不再连回变；⑤ 新增「起鱼」组合技——鱼乏了拉到岸边斜向上时，右手快上拽（键盘 W / ↑）把它拽出湖面）
+  雾汀垂钓 v13-wip-batch2 + hotfix4/5（hotfix5 真机 1225 第三轮：① 水畔小贩随机摆摊——新面板 35% 出摊，歇脚亭夜市保底不变；② 每更鱼池扩容——小/大/奇各 2~3 种随机，不再整夜同一种鱼；③ 肉鸽鱼显示加大——普通 ×1.28、守主再 ×1.1，纯视觉）
+  hotfix4（真机 1225 第二轮战报：① 沉影「第 3 选项死循环」——丢鱼后 offerKey 重掷，不再原地打转；② 「左手管线｜右手管竿」改为每局大开局只提示一次；③ 咬口放缓 + 近抛鱼体力小幅缓解；④ 非 Boss 转向 / 甩头 / 冲刺的方向翻转加 1.15s 冷却，不再连回变；⑤ 新增「起鱼」组合技——鱼乏了拉到岸边斜向上时，右手快上拽（键盘 W / ↑）把它拽出湖面）
   本版由嘎啦妈三方合并（祖先 = 2a-1b 版）：合并处 5 个，逐一手工合，见 notes/v13-合并报告-batch2.md
   前批 v13-wip-batch2a1b（一夜三更·潮起 第一批 + hotfix1/2 + hotfix3：方向提示分家 / 减速降频 / 夜市库存 + 2a-1：难度三刀 / 选择瘦身 / 三更→五更 / 大肥鱼文案奇物拼入 + 2a-1b：雷击迁回四更 / 引雷针·旧水靴回池 / 黑圆盘抓虫〔flash 类名撞车〕）
   基线：雾汀垂钓-v12.13(游戏馆同款).html
@@ -10355,7 +10356,8 @@ const SceneArt = (() => {
       title: head, sub,
       items: rogueOffer(),
       foot: [
-        { label: '夜市 · 水畔小贩', onClick: () => rogueShop(false) },
+        /* hotfix5：小贩随机摆摊——出摊才显示入口 */
+        ...(r.vendor ? [{ label: '夜市 · 水畔小贩', onClick: () => rogueShop(false) }] : []),
         ...foot
       ]
     });
@@ -10389,6 +10391,8 @@ const SceneArt = (() => {
     };
     if (r.offerKey !== key) {
       r.offerKey = key;
+      /* hotfix5：水畔小贩随机摆摊——每次新面板 35% 概率出摊（歇脚亭夜市不受影响，保底渠道还在） */
+      r.vendor = Math.random() < 0.35;
       const meet = ['shade', 'stake'];
       /* 2a-2b：天象——死水无奇遇（不进「遇」位）；鱼汛小鱼群多（静水位过半改出鱼群） */
       if (!r.evDone[r.stage] && r.w_omen !== 'sishui') meet.push('event');
@@ -10940,6 +10944,16 @@ const SceneArt = (() => {
   }
 
   /* ---------- 遭遇与主引擎衔接 ---------- */
+  /* hotfix5（真机 1225「鱼都是同样的」）：每更鱼池扩容——每档 2~3 种随机（首位为原定鱼种，整池均匀抽）；Boss 不进池 */
+  const R_POOLS = {
+    small: [['jiyu', 'baitiao'], ['jiyu', 'baitiao', 'huangsang'], ['bianyu', 'baitiao', 'huangsang'], ['bianyu', 'huangsang', 'qiaozui'], ['liyu', 'bianyu', 'qiaozui']],
+    big: [['bianyu', 'liyu'], ['liyu', 'qiaozui', 'nianyu'], ['guiyu', 'nianyu'], ['guiyu', 'nianyu', 'qingyu'], ['guiyu', 'qingyu', 'nianyu']],
+    odd: [['liyu', 'heiyu'], ['heiyu', 'guiyu'], ['qingyu', 'jinli'], ['jinli', 'yanzhi', 'qingyu'], ['yanzhi', 'jinli', 'qingyu']]
+  };
+  function roguePoolPick(kind, st, def) {
+    const pool = (R_POOLS[kind] || [])[st] || [def];
+    return pool[Math.floor(Math.random() * pool.length)] || def;
+  }
   function rogueStartEncounter(kind) {
     const r = rogueRun;
     if (!rogueOn || !r) return;
@@ -10947,7 +10961,7 @@ const SceneArt = (() => {
     r.fromGreedy = !!(r.fromGreedyPend && kind === 'big');
     r.fromGreedyPend = false;
     const S = rogueStage(r.stage); // 2a-2a：四更主线 / 变体共用同一鱼池
-    let baseId = kind === 'small' ? S.small : kind === 'big' ? S.big : kind === 'boss' ? S.bossId : S.odd;
+    let baseId = kind === 'small' ? roguePoolPick('small', r.stage, S.small) : kind === 'big' ? roguePoolPick('big', r.stage, S.big) : kind === 'boss' ? S.bossId : roguePoolPick('odd', r.stage, S.odd);
     /* v13：天赋「首竿必稀有」——入手后第一竿静水直接上稀有鱼 */
     if (kind === 'small' && r.firstRarePend) { baseId = S.odd; r.firstRarePend = false; r.bonus = Object.assign({}, r.bonus || {}, { got: ((r.bonus && r.bonus.got) || 0) + 2 }); }
     if (kind !== 'boss' && r.rod === 'night' && Math.random() < 0.15) baseId = S.odd; // 2b：夜竿
@@ -10959,6 +10973,8 @@ const SceneArt = (() => {
     const base = SPECIES_BY_ID[baseId] || SPECIES[0];
     const sp = Object.assign({}, base);
     if (kind === 'boss') { sp.name = r.bossIntel ? wBossName() : '水底黑影'; sp.alias = '守主'; sp.tier = Math.max(1, base.tier); sp.scale = base.scale * S.bossScale; } // 2a-2b：Boss 池 3 变体——买守主情报前只现黑影，情报到手才显真名
+    /* hotfix5（真机 1225「都太小了」）：肉鸽鱼显示加大——普通鱼 ×1.28，守主再 ×1.1（纯视觉，不碰搏鱼参数） */
+    sp.scale *= kind === 'boss' ? 1.1 : 1.28;
     rogueEnc = { kind, stage: r.stage, sp, phase: 'wait', hooked: false, lost: false, reason: '', bossStage: 1 };
     rogueCloseLayer();
     if (roguePoemPending) { showPoem(roguePoemPending); roguePoemPending = ''; } // 2a-2a：面板关掉后补显本更题词
