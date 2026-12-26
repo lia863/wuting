@@ -1,6 +1,9 @@
 <!doctype html>
 <!-- ============================================================
-  雾汀垂钓 v13-wip-batch2 + hotfix4~7（hotfix7 真机 1225 第四轮：奇物过热止血——凡品自动入手也吃「每更 2 次」上限（月圆 1 次），超出一律折 3 鳞；一局奇物从 40+ 压到 ≤10 上下。hotfix6：守主记仇——打输重试体力 +12%/次封顶 +60%，换更重置，亭内明示）
+  雾汀垂钓 v13-wip-batch2a2b.3
+F4：选择扩池——钓点 3→5（回水湾/石梁下）/ 夜市货池 +5 件（黄符纸未上架，见 F4 报告）/ 遇槽抽签池 3→6（灯船/芦笛/浮棺，文案占位）；嘎啦妈裁决：珠蚌返 20 鳞、每趟限一件（防刷鳞）
+前版 v13-wip-batch2a2b.2（= batch2a2b.1 + 12-26 早主人真机反馈六件：① 蓄力判定条〔随机完美亮区 / 提速 / 完美最远最猛 / 取消肉鸽近抛减体力〕② 断线卡死保险补入主线（F16① 昨日漏合）+ 同类两道兜底 ③ 天赋今夜只定一次、技能今夜一次 ④ 夜市「无名奇物」抽完弹结果卡 ⑤ 夜市小贩从左下角固定按钮改进选项列表）（batch2a2b.1 = batch2a2b + 裁决⑦：四→五不分叉，分叉节点池 1~4 → 1~3，第五更直奔关底；R_CROSS[3] 与「暗礁」变体保留未删、暂不可达）（基底 batch2a2a）+ 继承 batch2 + hotfix4~7 + F9特效包（F9 由小克出品、嘎啦妈搬运拼入 hotfix7：①提竿墨圈+80ms 定帧+震屏+闷响 ②上岸慢动作（×1.4，起鱼组合技 ×1.65，档位旗标在 hotfix4 清位前先取）+卡片延 150ms ③蓄力落点圈按远近三色）（hotfix7 真机 1225 第四轮：奇物过热止血——凡品自动入手也吃「每更 2 次」上限（月圆 1 次），超出一律折 3 鳞；一局奇物从 40+ 压到 ≤10 上下。hotfix6：守主记仇——打输重试体力 +12%/次封顶 +60%，换更重置，亭内明示）
+  2a-2b：随机内容 + 接口冻结——今夜天象（8 条 + 沿用雷雨）/ 关底 Boss 池 3 变体 + 弱成长公式（奇物×0.03+天赋×0.02，上限 +30%）/ 「今夜」卡片 / 稳险分叉每局随机 2~3 节点 + 水面变体池 / 天气表 W_TABLE 定稿 + 雷击统一入口 Rogue.bolt；存档扩展约定见 notes/v13-存档扩展约定.md（主玩法零改动）
   hotfix4（真机 1225 第二轮战报：① 沉影「第 3 选项死循环」——丢鱼后 offerKey 重掷，不再原地打转；② 「左手管线｜右手管竿」改为每局大开局只提示一次；③ 咬口放缓 + 近抛鱼体力小幅缓解；④ 非 Boss 转向 / 甩头 / 冲刺的方向翻转加 1.15s 冷却，不再连回变；⑤ 新增「起鱼」组合技——鱼乏了拉到岸边斜向上时，右手快上拽（键盘 W / ↑）把它拽出湖面）
   本版由嘎啦妈三方合并（祖先 = 2a-1b 版）：合并处 5 个，逐一手工合，见 notes/v13-合并报告-batch2.md
   前批 v13-wip-batch2a1b（一夜三更·潮起 第一批 + hotfix1/2 + hotfix3：方向提示分家 / 减速降频 / 夜市库存 + 2a-1：难度三刀 / 选择瘦身 / 三更→五更 / 大肥鱼文案奇物拼入 + 2a-1b：雷击迁回四更 / 引雷针·旧水靴回池 / 黑圆盘抓虫〔flash 类名撞车〕）
@@ -15,6 +18,7 @@
      解锁：累计上鱼 100/500/1000、图鉴收集 ≥12（潮1通关预留）
   存档：wuting_rogue_v2（v1 自动迁移；未知字段保留，存→读→存→读不丢）
   2a-2a：四更雷泽拼入 / 沉舟险路变体 / 鱼汛洗牌 / 夜市洗牌（主玩法零改动；鱼汛系数只在肉鸽读取路径生效）
+  2a-2b：天象 / Boss 池 / 今夜卡片 / 分叉随机 / 天气表 + 雷击接口冻结（只动肉鸽模式；手感 / 技能 / 装备一律不碰）
   ============================================================ -->
 <html lang="zh-CN">
 <head>
@@ -203,6 +207,11 @@ img { -webkit-user-drag: none; }
   background-size: 460px 100%; box-shadow: 0 0 12px rgba(240, 200, 120, .45);
 }
 .power-tick { position: absolute; top: -4px; bottom: -4px; width: 2px; background: rgba(255, 236, 205, .55); border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); }
+/* F5-2（12-26 主人反馈）：一夜垂钓蓄力判定条——每次蓄力随机刷一段「完美亮区」，指针进亮区松手 = 抛得最远最猛；主玩法不挂 rogue-cast，原样 */
+.power-perfect { position: absolute; top: -4px; bottom: -4px; border-radius: 6px; pointer-events: none; opacity: 0; transition: opacity .15s ease; }
+.power-wrap.rogue-cast .power-perfect { opacity: 1; background: linear-gradient(180deg, rgba(255, 244, 190, .96), rgba(255, 168, 66, .92)); box-shadow: 0 0 10px rgba(255, 200, 110, .85), 0 0 0 1px rgba(90, 40, 10, .5); }
+.power-wrap.rogue-cast .power-tick, .power-wrap.rogue-cast .power-zone-labels { display: none; }
+.power-wrap.rogue-cast .power-track { height: 20px; }
 .power-marker {
   position: absolute; top: 50%; left: 0%; width: 22px; height: 22px; margin: -11px 0 0 -11px;
   transform: rotate(45deg); border-radius: 5px;
@@ -1473,6 +1482,9 @@ html.rogue #rogueBar { display: flex; }
 .rb-got { flex: none; font-size: calc(13px * var(--u, 1)); letter-spacing: 1px; color: #ffe0a0; }
 .rb-relics { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: calc(12.5px * var(--u, 1)); letter-spacing: 1px; color: #cfe0ff; }
 .rb-rule { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: calc(12px * var(--u, 1)); letter-spacing: .5px; color: rgba(233, 238, 252, .72); }
+/* 2a-2b：顶栏天象词条——有本局天象时可点（#rogueBar 本身 pointer-events none，只放开这一格） */
+.rb-rule.omen { pointer-events: auto; cursor: pointer; color: rgba(214, 228, 255, .92); }
+.rb-rule.omen:hover { color: #fff; }
 html.touch.portrait .rb-relics, html.touch.portrait .rb-rule { display: none; }
 /* v13：更进度条（宣纸底 + 朱线） */
 .rb-prog { position: relative; flex: none; width: calc(120px * var(--u, 1)); height: calc(9px * var(--u, 1)); border-radius: 999px; overflow: hidden;
@@ -1788,6 +1800,11 @@ html.portrait .skill-bar { bottom: calc(150px * var(--u, 1)); }
 .ink-ring { position: absolute; left: 50%; top: 52%; width: 90px; height: 90px; margin: -45px; border-radius: 50%; border: 10px solid rgba(20, 24, 30, .75); pointer-events: none; z-index: 30; animation: inkRing .65s ease-out forwards; }
 .ink-ring.lock { border-color: rgba(160, 50, 35, .8); }
 @keyframes inkRing { to { transform: scale(5); opacity: 0; border-width: 1px; } }</style>
+<style>.fx-ink { position: absolute; border-radius: 50%; pointer-events: none; z-index: 20; background: radial-gradient(circle, rgba(8,12,18,0) 30%, rgba(8,12,18,.5) 44%, rgba(8,12,18,.94) 57%, rgba(8,12,18,.5) 66%, rgba(16,22,30,0) 72%); animation: fxInk .6s cubic-bezier(.15,.8,.3,1) forwards; }
+@keyframes fxInk { from { transform: scale(.15); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+.fx-shake { animation: fxShake .22s linear; } .fx-shake2 { animation: fxShake2 .34s linear; }
+@keyframes fxShake { 25% { translate: -5px 3px; } 50% { translate: 4px -3px; } 75% { translate: -2px 1px; } }
+@keyframes fxShake2 { 20% { translate: -9px 5px; } 40% { translate: 8px -6px; } 60% { translate: -5px 3px; } 80% { translate: 3px -2px; } }</style>
 </head>
 <body>
 <div id="app">
@@ -1860,6 +1877,7 @@ html.portrait .skill-bar { bottom: calc(150px * var(--u, 1)); }
           <div class="power-fill" id="powerFill"></div>
           <div class="power-tick" style="left:36%"></div>
           <div class="power-tick" style="left:72%"></div>
+          <div class="power-perfect" id="powerPerfect"></div>
           <div class="power-marker" id="powerMarker"></div>
         </div>
         <div class="power-zone-labels"><span>近岸</span><span>湖心</span><span>深潭</span></div>
@@ -5953,7 +5971,7 @@ const SceneArt = (() => {
   /* --- 姿态与钓组 --- */
   const pose = { rodAngle: -0.62, rodBend: 0.06, lean: 0.12, reelAngle: 0.5, headTilt: 0.05, duck: 0 };
   const rig = { visible: false, flight: false, bx: 760, by: 560, dip: 0, lift: 0, drift: 0, sink: 0, tilt: 0, alpha: 1, nibAmp: 0, nibT: 9 };
-  let chargeT = 0, power = 0;
+  let chargeT = 0, power = 0, castWin = null; // F5-2：castWin = 本竿完美亮区 { c 中心, w 半宽 }（仅一夜垂钓）
   let cast = null, wait = null, fight = null, landing = null, flee = null, catchRec = null, catchT = 0;
   let hookT = 0, returnT = 0, returnDur = 0.45, retRig = null;
   let press = { down: false, slack: false };
@@ -6602,6 +6620,8 @@ const SceneArt = (() => {
     const p = clamp(power, 0, 1);
     el.powerFill.style.width = (p * 100).toFixed(1) + '%';
     el.powerMarker.style.left = (p * 100).toFixed(2) + '%';
+    /* F5-2：一夜垂钓蓄力条读数——进亮区提示松手；主玩法原读数（水层名）不动 */
+    if (castWin) { const inn = Math.abs(p - castWin.c) <= castWin.w; el.powerReadout.textContent = inn ? '就是现在——松手！' : '指针走到亮区再松手 · 抛得又远又静'; el.powerReadout.style.color = inn ? '#ffe9a8' : ''; return; }
     const z = ZONES[zoneFromPower(p * 100)];
     el.powerReadout.textContent = `${z.name} · ${DEPTH_NAMES[save.depth]}`;
   }
@@ -6617,6 +6637,10 @@ const SceneArt = (() => {
     coachDone = true;
     state = 'charging';
     chargeT = 0; power = 0;
+    /* F5-2（12-26 主人反馈）：一夜垂钓——每次蓄力随机刷一段完美亮区（中心 55%~88%，宽 12%）；主玩法 castWin = null，条与判定原样 */
+    castWin = Rogue.on ? { c: 0.55 + Math.random() * 0.33, w: 0.06 } : null;
+    el.powerWrap.classList.toggle('rogue-cast', !!castWin);
+    if (castWin) { const pz = document.getElementById('powerPerfect'); pz.style.left = ((castWin.c - castWin.w) * 100).toFixed(2) + '%'; pz.style.width = (castWin.w * 200).toFixed(2) + '%'; }
     updatePowerUI();
     Sound.sfx.release();
     syncHud();
@@ -6624,17 +6648,24 @@ const SceneArt = (() => {
   function releaseCharge(cancel = false) {
     if (state !== 'charging') return;
     if (cancel) { gotoState('idle'); return; }
-    const p = clamp(power, 0.05, 1);
-    startCast(p);
+    let p = clamp(power, 0.05, 1), grade = '';
+    /* F5-2：一夜垂钓抛竿档位——亮区内 = 完美（最远最猛）；亮区外 0.16 内 = 尚可（越靠近亮区越远）；再外 = 毛躁（落点有下限 0.56，抛不到近岸，鱼更凶） */
+    if (Rogue.on && castWin) {
+      const d = Math.abs(p - castWin.c);
+      if (d <= castWin.w) { grade = 'perfect'; p = 1; }
+      else if (d <= castWin.w + 0.16) { grade = 'good'; p = 0.74 + 0.26 * (1 - (d - castWin.w) / 0.16); }
+      else { grade = 'poor'; p = 0.56; }
+    }
+    startCast(p, grade);
   }
-  function startCast(p) {
+  function startCast(p, grade = '') {
     const hang = hangPoint();
     cast = {
-      t: 0, dur: 0.6 + 0.1 * p, p,
+      t: 0, dur: grade === 'perfect' ? 0.5 : 0.6 + 0.1 * p, p, grade, /* F5-2：完美抛竿出手更快更猛 */
       x0: hang.x, y0: hang.y - 4,
       x1: castTargetX(p), y1: 640 - p * 235,
       a0: pose.rodAngle, b0: pose.rodBend, l0: pose.lean,
-      snap: { time: save.time, bait: save.bait, depth: save.depth, zone: zoneFromPower(p * 100) }
+      snap: { time: save.time, bait: save.bait, depth: save.depth, zone: zoneFromPower(p * 100), grade }
     };
     rig.visible = true; rig.flight = true; rig.alpha = 1; rig.sink = 0; rig.dip = 0;
     rig.bx = cast.x0; rig.by = cast.y0; rig.tilt = 0;
@@ -6657,6 +6688,14 @@ const SceneArt = (() => {
     Sound.sfx.splash(0.5 + cast.p * 0.5);
     setupWait(cast.snap, cast.p);
     gotoState('waiting');
+    /* F5-2：一夜垂钓抛竿档位反馈——完美：鱼体力 −12% + 起手更松 1 竿；毛躁：鱼体力 +8%（体力缩放在 hookFish 按 wait.grade 生效） */
+    if (Rogue.on && cast.snap.grade === 'perfect') {
+      const rr = Rogue.raw(); if (rr) rr.wineNext = Math.min(6, (rr.wineNext || 0) + 1);
+      showBanner('完美抛竿！', '落点又远又轻，鱼没受惊 · 鱼体力 −12%，起手更松', 1.6, 'rare'); Sound.sfx.success();
+      if (navigator.vibrate) navigator.vibrate([30, 30, 50]);
+    } else if (Rogue.on && cast.snap.grade === 'poor') {
+      showBanner('抛毛躁了', '水声太响，鱼警觉 · 这尾鱼体力 +8%', 1.5, 'bad');
+    }
     if (Math.random() < 0.6) speak(pickFocus(), 1.6, rageMode ? 'rage' : '');
   }
 
@@ -6669,8 +6708,12 @@ const SceneArt = (() => {
     const side = Math.random() < 0.32 ? -1 : 1;
     const startX = clamp(rig.bx + side * rand(200, 320), 470, W - 70);
     const startY = clamp(hy + rand(-24, 56), 440, 712);
+    /* F4：咬口时间 */
+    let bite = arrive;
+    const rw = Rogue.on ? Rogue.raw() : null;
+    if (rw) { if (rw.dewNext) { bite = Math.max(0.8, bite - 0.8); rw.dewNext = false; } bite += rw.spotArriveAdd || 0; }
     wait = {
-      snap, p, sp, doff, phase: 'approach', t: 0, arrive,
+      snap, p, sp, doff, phase: 'approach', t: 0, arrive: bite, grade: snap.grade || '',
       fishFromX: startX, fishFromY: startY, fishX: startX, fishY: startY,
       fishDir: Math.sign(rig.bx - startX) || -1,
       nibblesLeft: 0, timer: 0, biteT: 0, biteWindow: 0, orbitA: rand(0, TAU),
@@ -6683,7 +6726,15 @@ const SceneArt = (() => {
   /* ---------- 漂相：事件表与位移 ---------- */
   function makeBobPlan(sp) {
     const B = behavOf(sp);
-    const fk = (typeof Rogue !== 'undefined' && Rogue.on) ? Rogue.fakeMul() : 1; // 2a-2b：假口乘区——雾重 ×1.5 / 墨蛟王 ×1.6（主玩法恒 1）
+    let fk = (typeof Rogue !== 'undefined' && Rogue.on) ? Rogue.fakeMul() : 1;
+    /* F4：回水湾 ×2；芦笛减半；气死风灯仅雾重时减半并消耗 */
+    const rf = (typeof Rogue !== 'undefined' && Rogue.on) ? Rogue.raw() : null;
+    if (rf) {
+      fk *= rf.spotFakeMul || 1;
+      const lamp = rf.windLamp && rf.w_omen === 'wuzhong';
+      if (lamp || rf.spotFakeHalf) fk *= 0.5;
+      if (lamp) rf.windLamp = false;
+    } // 2a-2b：假口乘区——雾重 ×1.5 / 墨蛟王 ×1.6（主玩法恒 1）
     const plan = [];
     const probes = randInt(B.f.probes[0], B.f.probes[1]);
     for (let i = 0; i < probes; i++) {
@@ -6864,6 +6915,21 @@ const SceneArt = (() => {
     const minX = 528, maxX = W - 108;
     return { minX, maxX, distMax: maxX - BOAT_X, landDist: 148 };
   }
+  /* F9 特效：纯表现；低配档减半 */
+  const fxLow = () => document.documentElement.classList.contains('lowfx');
+  function fxBurst(wx, wy, k) {
+    if (el.stage.querySelectorAll('.fx-ink').length >= 3) return;
+    const z = view.zoom || 1, size = 420 * k * z * (fxLow() ? 0.5 : 1), ring = document.createElement('i');
+    ring.className = 'fx-ink';
+    ring.style.cssText = `width:${size}px;height:${size}px;left:${(wx - view.camX) * z - size / 2}px;top:${(wy - view.camY) * z - size / 2}px`;
+    el.stage.appendChild(ring); setTimeout(() => ring.remove(), 620);
+  }
+  function fxShake(level) {
+    if (fxLow() && level < 2) return;
+    el.stage.classList.remove('fx-shake', 'fx-shake2'); void el.stage.offsetWidth;
+    const c = level > 1 ? 'fx-shake2' : 'fx-shake';
+    el.stage.classList.add(c); setTimeout(() => el.stage.classList.remove(c), 360);
+  }
   function hookFish(quality, biteT) { // v13.1：biteT = 漂相送实后到提竿的秒数，用于抽刺判定
     const w = wait; if (!w) return;
     if (!Rogue.on) consumeBait();
@@ -6883,8 +6949,10 @@ const SceneArt = (() => {
     const lim = Rogue.on ? Rogue.limFor(sp, roll.kg) : rodLimitInfo(rodLv, sp, roll.kg);
     const staMul = 0.78 + 0.28 * lim.diffEff;
     /* hotfix4：近抛缓解——真机 1225「抛得近反而难钓」：线短容错小，100 内鱼体力 -18%，到 230 线性归零 */
-    const nearRelief = dist0 < 230 ? 0.82 + 0.18 * clamp((dist0 - 100) / 130, 0, 1) : 1;
-    const staminaMax = B.f.sta * staMul * nearRelief * (Rogue.on && Rogue.enc && Rogue.enc.kind === 'boss' ? (Rogue.bossAnger ? Rogue.bossAnger() : 1) : 1); /* hotfix6：守主记仇乘区 */
+    /* F5-2（12-26）：一夜垂钓取消近抛缓解——落点有下限抛不到近岸，鱼体力改由抛竿档位定：完美 ×0.88 / 毛躁 ×1.08（主玩法近抛缓解原样） */
+    const castK = (Rogue.on && wait && wait.grade === 'perfect') ? 0.88 : (Rogue.on && wait && wait.grade === 'poor') ? 1.08 : 1;
+    const nearRelief = Rogue.on ? 1 : dist0 < 230 ? 0.82 + 0.18 * clamp((dist0 - 100) / 130, 0, 1) : 1;
+    const staminaMax = B.f.sta * staMul * nearRelief * castK * (Rogue.on && Rogue.enc && Rogue.enc.kind === 'boss' ? (Rogue.bossAnger ? Rogue.bossAnger() : 1) : 1); /* hotfix6：守主记仇乘区 */
     fight = {
       sp, roll, t: 0, len, quality, hookQ: q,
       rodLv, rodTier: lim.tier.name, weightRatio: lim.weightRatio,
@@ -6899,7 +6967,7 @@ const SceneArt = (() => {
       tension: quality === 'perfect' ? 20 : 30,
       stamina: staminaMax * (quality === 'perfect' ? 0.9 : 1), staminaMax,
       fx: fx0, fy: fy0, vx: 0, vy: 0,
-      dist: dist0, distStart: dist0 * (quality === 'perfect' ? 1.06 : 1),
+      dist: dist0, distStart: dist0 * (quality === 'perfect' ? 1.06 : 1), castK, /* F5-2：抛竿档位体力系数（肉鸽 setupFight 重算体力上限时乘） */
       lineLen: dist0 * (quality === 'perfect' ? 0.9 : 1) + 46,
       minLine: 118, maxLine: ar.distMax + 70,
       mode: 'calm', modeT: 0, modeDur: rand(0.9, 1.6), surgeDir: Math.random() < 0.5 ? -1 : 1,
@@ -6913,6 +6981,8 @@ const SceneArt = (() => {
       modeCounts: { surge: 0, shake: 0, dive: 0, turn: 0, jump: 0, calm: 0, rest: 0 }
     };
     if (Rogue.on) Rogue.setupFight(fight, quality);
+    /* F4：安神香 */
+    if (Rogue.on) { const ri = Rogue.raw(); if (ri && ri.incenseNext) { fight.hookHold = Math.min(1, fight.hookHold * 1.5); ri.incenseNext = false; } }
     /* v13-wip-batch1.1：抽刺判定——漂相送实后 300ms 内提竿 = 刺中（顿帧 80ms + 朱印「刺！」+ 水花一次 + 鱼初始体力 -10%）；
        完美窗口内提竿 = 暴击「会心一刺」（白金印 + 体力 -20%）；普通提竿不显示任何印。主玩法与肉鸽通用（搏鱼层）。 */
     const crit = quality === 'perfect';
@@ -6927,6 +6997,7 @@ const SceneArt = (() => {
       || (roll.kg > lim.tier.maxWeight && roll.kg >= sp.kg[1] * 0.6));
     hookT = 0;
     impulseNibble(1.7);
+    hitstopT = Math.max(hitstopT, 0.08); fxBurst(rig.bx, rig.by, 1); fxShake(1); Sound.sfx.stamp(); // F9-1
     spawnSplash(rig.bx, rig.by, crit ? 1.45 : strike ? 1.15 : quality === 'perfect' ? 1.25 : 1.0); // v13.1：抽刺水花一次成型，不持续
     addRipple(rig.bx, rig.by, 12, 74, 0.5, 1.0, 2.2);
     if (crit) { hitstopT = 0.08; Sound.sfx.perfect(); flashBig('会心一刺', 'seal-gold'); }
@@ -7571,9 +7642,10 @@ const SceneArt = (() => {
     /* v13-wip-hotfix3：上岸瞬间清掉方向提示与遗留闪现词，不压渔获面板 */
     clearSteerCue(); clearFlashBig();
     /* hotfix4：起鱼组合技上岸——额外水花 + 朱印，观感区别于普通拉上岸 */
+    const liftFx = !!F.liftLand; /* F9-2：档位旗标，下一行 hotfix4 会清位，先取 */
     if (F.liftLand) { F.liftLand = false; spawnSplash(318, 548, 1.5); addRipple(318, 548, 20, 120, 0.55, 1.25, 2.6); showBanner('一拽起鱼！', '瞅准它乏了，往空处斜里一提', 1.8, 'rare'); if (navigator.vibrate) navigator.vibrate([40, 30, 60]); }
     landing = {
-      t: 0, dur: 1.18, sp, roll: F.roll, quality: F.quality,
+      t: 0, dur: 1.18 * (liftFx ? 1.65 : 1.4), lift: liftFx, sp, roll: F.roll, quality: F.quality, // F9-2
       x0: F.fx, y0: F.fy, sx: 560, sy: 548, ex: 318, ey: 494,
       splashed: false, trailT: 0
     };
@@ -7581,6 +7653,7 @@ const SceneArt = (() => {
     el.fightHud.classList.remove('surge', 'dive', 'jump', 'shake', 'alert', 'steerL', 'steerR');
     steerVis = 0; ctrl.steerKey = 0; ctrl.steerTouch = 0;
     ctrl.slackKey = false; ctrl.slackTouch = false; press.slack = false; press.down = false;
+    fxBurst(F.fx, F.fy, liftFx ? 1.5 : 1); fxShake(liftFx ? 2 : 1); // F9-2
     Sound.sfx.splash(1.0);
     Sound.sfx.success();
     showBanner('出水啦！', `${RARITY[sp.tier].name} · ${sp.name}`, 1.25, sp.tier >= 3 ? 'rare' : 'good');
@@ -7623,7 +7696,7 @@ const SceneArt = (() => {
       parts.push({ type: 'drop', x: p.x + rand(-16, 16), y: p.y + rand(0, 18), vx: rand(-46, 40), vy: rand(-20, 40), grav: 430, life: 0, max: rand(0.3, 0.55), size: rand(1.4, 2.8) });
       if (Math.random() < 0.55) parts.push({ type: 'spark', x: p.x + rand(-26, 26), y: p.y + rand(-22, 22), vx: rand(-24, 24), vy: rand(-52, -10), drag: 1.2, life: 0, max: rand(0.45, 0.8), size: rand(4, 7.5), col: RARITY[L.sp.tier].glow, rot: rand(0, TAU), vr: rand(-2, 2) });
     }
-    if (u >= 1) finishLanding();
+    if (u >= 1 && (L.hold = (L.hold || 0) + dt) >= 0.15) finishLanding(); // F9-2：卡片前停 150ms
   }
   function finishLanding() {
     const L = landing; if (!L) return;
@@ -7878,7 +7951,8 @@ const SceneArt = (() => {
         chargeT += dt;
         /* 2a-2b：更夫讲古——下一次抛竿蓄力条减速 20%（一次性旗标，进蓄力即消耗；主玩法恒 1） */
         if (Rogue.on && Rogue.raw() && Rogue.raw().evSlowCast) { Rogue.raw().evSlowCast = false; chargeT -= dt * 0.2; }
-        power = 1 - Math.abs(((chargeT * 0.82) % 2) - 1);
+        const spd = Rogue.on ? 1.25 : 0.82; /* F5-2：一夜垂钓蓄力条加快（单程 0.8s，原 1.22s）；主玩法原速不动 */
+        power = 1 - Math.abs(((chargeT * spd) % 2) - 1);
         rig.nibT += dt; rig.dip *= 0.9;
         updatePowerUI(); break;
       case 'casting': updateRig(dt); tickCasting(dt); break;
@@ -7948,7 +8022,7 @@ const SceneArt = (() => {
     x.globalCompositeOperation = 'source-over';
     ctx.save();
     ctx.translate(F.fx, fy); ctx.rotate(F.rot); ctx.scale(F.facing, 1);
-    ctx.globalAlpha *= 0.94;
+    ctx.globalAlpha *= (F.hideK ?? 0.94); // 2a-2b：墨蛟王下潜淡出（黑影未现形阶段同样生效）；无字段时原值不变
     ctx.drawImage(mysteryCv, -cw / 2, -ch / 2);
     ctx.restore();
   }
@@ -7977,7 +8051,7 @@ const SceneArt = (() => {
           ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(F.fx, fy, F.len * 1.15, 0, TAU); ctx.fill();
         } else if (sp.tier >= 3) drawFishGlow(F.fx, fy, 132 * sp.scale, r.glow, 0.2 + 0.08 * Math.sin(t * 3));
         if (F.mystery) drawMysteryFish(F, fy); // v12.3：未现形只画黑影
-        else FishArt.draw(ctx, sp, F.fx, fy, F.len, { facing: F.facing, rot: F.rot, phase: t * (F.mode === 'surge' ? 13 : F.mode === 'shake' ? 17 : F.mode === 'dive' ? 6 : 8.5), glow: sp.tier >= 3 ? 0.8 : 0, alpha: 0.95 });
+        else FishArt.draw(ctx, sp, F.fx, fy, F.len, { facing: F.facing, rot: F.rot, phase: t * (F.mode === 'surge' ? 13 : F.mode === 'shake' ? 17 : F.mode === 'dive' ? 6 : 8.5), glow: sp.tier >= 3 ? 0.8 : 0, alpha: F.hideK ?? 0.95 }); // 2a-2b：墨蛟王「下潜消失」= 肉鸽写入 F.hideK 淡出；主玩法 / 其余守主无此字段，取值不变
         // 鱼身水色薄罩，让其沉在水里
         ctx.save();
         const g = ctx.createLinearGradient(0, 430, 0, 740);
@@ -8072,8 +8146,11 @@ const SceneArt = (() => {
     }
     ctx.restore();
     const pulse = 0.5 + 0.5 * Math.sin(t * 5);
-    SceneArt.drawRipple(ctx, tx, ty, 26 + pulse * 5, 8 + pulse * 1.6, 0.66, 'rgba(255,238,196,1)', 2.0);
-    SceneArt.drawRipple(ctx, tx, ty, 9, 3, 0.82, 'rgba(255,246,224,1)', 1.6);
+    /* F9-3：落点圈按 zoneFromPower 三档取色（近·墨青 / 中·淡金 / 远·朱红），不改判定 */
+    const zc = ['28,92,96', '236,200,116', '206,52,34'][zoneFromPower(p * 100)];
+    SceneArt.drawRipple(ctx, tx, ty, 44 + pulse * 6, 14 + pulse * 2, 0.55, 'rgba(255,248,230,1)', 7);
+    SceneArt.drawRipple(ctx, tx, ty, 44 + pulse * 6, 14 + pulse * 2, 1, `rgba(${zc},1)`, 4.2);
+    SceneArt.drawRipple(ctx, tx, ty, 14, 4.6, 1, `rgba(${zc},1)`, 3);
     ctx.save(); ctx.strokeStyle = 'rgba(255,240,205,.36)'; ctx.lineWidth = 1.2; ctx.setLineDash([3, 6]);
     ctx.beginPath(); ctx.moveTo(tx, ty + 5); ctx.lineTo(tx, hy - 8); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
     SceneArt.drawRipple(ctx, tx, hy, 8, 3, 0.55, 'rgba(255,238,196,.9)', 1.4);
@@ -8216,14 +8293,48 @@ const SceneArt = (() => {
   }
   /* ============================================================
    *  2b-B 部件三：天气氛围包（纯渲染层 + 音频，只认肉鸽更次，主玩法不设天气）
-   *  绑定：一更晴 / 二更·芦荡细雨 / 三更·寒潭雪 / 四更·沉舟雷雨 / 五更·龙庭雨夹风
+   *  绑定：一更晴 / 二更·芦荡细雨 / 三更·寒潭雪 / 四更·雷泽野水雷雨（险路变体「沉舟」同更次，另雾重）/ 五更·龙庭雨夹风
    *  天象覆盖口子（8.0-13，机制归 2a-2）：Weather.sky = { wind, snow, fog, dead }，
    *    wind→雨丝风角变大 + 风声；snow→雪更密；fog→雾加浓；dead→无粒子。只做渲染端一层参数。
-   *  沉舟险路变体雾重：rogueRun.wxFog 置位即雾加浓（2a-2a 拼沉舟变体时直接用这个字段）。
+   *  险路水面变体雾重（沉舟 / 暗渠，mech 含 fog）：rogueApplyStage 经 W_TABLE.resolve → setForStage({ fogBoost }) 置位即雾加浓。
    *  雷击共用同一事件：Weather.bolt() 由 rogueStrikeFlash 触发（云亮 / 整屏闪 / 雷声跟着机制走），
    *    四更雷雨另有低频远景闪电（纯画布 + 远雷），不碰机制层的 DOM 闪白。
    *  性能：粒子池固定（雨 120 / 雪 90 / 涟漪 36），无每帧分配；lowFx 隔帧抽稀。
+   *  2a-2b：天象覆盖不再在本模块里判——只认 W_TABLE.resolve 的结果（见下表）。
    * ============================================================ */
+  /* ============================================================
+   *  2a-2b：天气机制定稿——固定天气枚举 / 五更默认天气映射 / 天象覆盖规则，收敛到一张表 W_TABLE（禁散落 if）。
+   *  生效优先级（写死，防重复计算）：
+   *    ① 更次默认天气 W_TABLE.stage[i]（最低）
+   *    ＜ ② 天象覆盖 W_TABLE.omen[天象 key]（force 整夜强推 / forceMax 只到第几更 / sky 渲染口子 / fog 雾加浓）
+   *    ＜ ③ 特殊机制：险路水面变体雾重（W_TABLE.variant.fog，由水面变体 mech 决定）/ 雷击机制自己的 DOM 闪白（不走本表）
+   *  唯一解析口 W_TABLE.resolve(stageIdx, omenKey, variantFog) → { key, sky, fogBoost }，rogueApplyStage 一次拿结果喂给 Weather.setForStage / setSky；
+   *  别处不许再写「某天象 = 某天气」的 if。mech = 机制开关表（结霜 / 雷击的更次与天象条件），fightTick 按表读。
+   * ============================================================ */
+  const W_TABLE = {
+    keys: ['clear', 'drizzle', 'snowfall', 'storm', 'windrain'],   // 固定天气枚举（= 下方 PRESET 键，顺序不许改）
+    stage: ['clear', 'drizzle', 'snowfall', 'storm', 'windrain'],    // ① 五更默认天气映射：一更晴 / 二更细雨 / 三更雪 / 四更雷雨 / 五更雨夹风
+    omen: {                                                           // ② 天象覆盖
+      leiyu:   { force: 'storm' },                                    // 雷雨：整夜雷雨氛围
+      hanlu:   { force: 'snowfall', forceMax: 2, sky: { snow: 1 } }, // 寒露：前三更雪，之后雪更密
+      fengjin: { sky: { wind: 1 } },                                  // 风紧：雨丝风角变大 + 风声
+      sishui: { sky: { dead: 1 } },                                  // 死水：无粒子
+      wuzhong: { fog: true }                                          // 雾重：雾加浓（与 ③ 变体雾重同一条 fogBoost 口子）
+    },
+    variant: { fog: true },                                           // ③ 特殊机制：险路水面变体（mech 含 fog）→ 雾加浓
+    mech: {                                                           // 机制开关（数值不动，只定「哪些更 / 哪种天象」挂）
+      frostStages: [2, 4], frostBossStage: 3, frostOmen: 'hanlu', frostOmenFrom: 1, // 结霜：三更 / 五更 / 关底三阶段 / 寒露二更起
+      boltStages: [3], boltOmen: 'leiyu', boltOmenMax: 3            // 雷击：四更 / 雷雨天象（关底前，一~四更）
+    },
+    resolve(i, omenKey, variantFog) {
+      const o = omenKey && this.omen[omenKey] || null;
+      return {
+        key: (o && o.force && (o.forceMax === undefined || i <= o.forceMax) ? o.force : null) || this.stage[i] || 'clear',
+        sky: o && o.sky ? Object.assign({}, o.sky) : null,
+        fogBoost: !!((variantFog && this.variant.fog) || (o && o.fog))
+      };
+    }
+  };
   const Weather = (() => {
     const PRESET = {
       clear:    { rain: 0, snow: 0, thunder: 0, wind: 0, fog: 0 },
@@ -8233,7 +8344,6 @@ const SceneArt = (() => {
       windrain: { rain: 0.8, snow: 0, thunder: 0, wind: 0.95, fog: 0.1 }
     };
     const RAIN_MAX = 120, SNOW_MAX = 90, RIP_MAX = 36, FADE = 0.6;
-    const STAGE_WX = ['clear', 'drizzle', 'snowfall', 'storm', 'windrain'];
     let cur = { rain: 0, snow: 0, thunder: 0, wind: 0, fog: 0 };
     let from = Object.assign({}, cur), to = Object.assign({}, cur), mix = 1;
     let sky = null, fogX = 0; // 天象覆盖口子 / 沉舟变体雾加成
@@ -8259,9 +8369,13 @@ const SceneArt = (() => {
       const dead = sky && sky.dead;
       return { rain: dead ? 0 : c.rain, wind: dead ? 0 : Math.max(c.wind, sky && sky.wind ? 0.9 : 0) };
     }
+    /* 2a-2b：唯一解析口 = W_TABLE.resolve（更次默认 ＜ 天象覆盖 ＜ 特殊机制）；本函数只套结果：omen = 天象 key，fogBoost = 变体雾重，force = 调试口强推。
+       返回解析结果 { key, sky, fogBoost }，调用方拿 sky 喂 setSky */
     function setForStage(i, opts = {}) {
-      fogX = opts.fogBoost ? 0.75 : 0; // 沉舟险路变体：雾重
-      setWeather(opts.force || STAGE_WX[i] || 'clear', !!opts.immediate); // 2a-2b：天象覆盖更次默认（force 口子）
+      const w = W_TABLE.resolve(i, opts.omen, !!opts.fogBoost);
+      fogX = w.fogBoost ? 0.75 : 0;
+      setWeather(opts.force || w.key, !!opts.immediate);
+      return w;
     }
     function stop(immediate) { fogX = 0; sky = null; setWeather('clear', immediate); }
     function bolt(near) {
@@ -8317,7 +8431,7 @@ const SceneArt = (() => {
         c.stroke();
       }
       if (!dead && cur.snow > 0.02) { // 雪：慢速飘落带左右摆
-        const n = Math.round(cur.snow * SNOW_MAX * 1.3 * (sky && sky.snow ? 1.25 : 1));
+        const n = Math.min(SNOW_MAX, Math.round(cur.snow * SNOW_MAX * 1.3 * (sky && sky.snow ? 1.25 : 1))); // 2a-2b 抓虫：寒露 × 三更雪（0.75×90×1.3×1.25 ≈ 109）越过粒子池 → poolSnow[i] 为 undefined 整帧崩；封顶池长
         frostEdge(c, vw, HZ, Math.min(1, cur.snow + (sky && sky.snow ? 0.3 : 0)));
         for (let i = 0; i < n; i += step) {
           const p = poolSnow[i];
@@ -9559,18 +9673,40 @@ const SceneArt = (() => {
     { name: '龙庭前水', watch: '五更', prog: 9, rule: '天亮前最后一战：关底守主有三个阶段，转阶段必甩头', short: '龙庭·关底三阶段', music: 'dawn',
       small: 'liyu', big: 'guiyu', odd: 'heiyu', bossId: 'longxu', boss: BOSS_NAME, bossScale: 1.3 }
   ];
-  /* 2a-2a：四更险路水面变体「沉舟」——rogueCross 三→四走险「摸黑走」时记 rogueRun.variants[3] = 1，rogueStage(3) 返回合并后的变体；
-     只覆盖显示字段（水面名 / 规则 / 短标签 / 守主名 / 题词），music / 鱼池 / 进度阈值沿用 R_STAGES[3]。独立表，不在 R_STAGES[3] 上重复放 */
+  /* 2a-2a：四更险路水面变体「沉舟」。
+     2a-2b（修订说明⑤）：水面变体进随机池——R_VARIANTS[更次] = { key: 变体 }（side 缺省 risk；mech = 机制开关：weed 钻草缠线 / fog 雾重）。
+     分叉走险时按「当前更次」过滤（只从 R_VARIANTS[本更] 抽，不许抽出该更不允许的场景），同更次内随机抽 1 个记进 rogueRun.variants[更次] = key；
+     稳侧暂无变体（主线即稳路）。只覆盖显示字段（名 / 规则 / 短标签 / 守主名 / 题词）+ 机制开关，music / 鱼池 / 阈值沿用 R_STAGES[更次]。
+     旧值 1（2a-2a 存法）按首个变体「沉舟」读，旧档 / 旧流程不崩。断桥 / 暗渠 / 暗礁为占位名（待大肥鱼文案替换）。 */
   const R_VARIANTS = {
-    3: { name: '沉舟', rule: '沉舟断桥下草密线乱，鱼冲刺不反向引竿就缠线', short: '沉舟草密·冲刺反向', bossId: 'heiyu', boss: '沉舟守主',
-      poems: ['更深水凉，浮子沉停', '四更熬到，手里还稳'] }
+    2: {
+      anqu: { name: '暗渠', rule: '暗渠水黑雾重，漂相难辨；连收线照样结霜', short: '暗渠雾重·连收结霜', bossId: 'longxu', boss: '暗渠守主', mech: ['fog'], poems: ['暗渠无灯，漂要盯紧', '过了暗渠，水就深了'] }
+    },
+    3: {
+      chenzhou: { name: '沉舟', rule: '沉舟断桥下草密线乱，鱼冲刺不反向引竿就缠线', short: '沉舟草密·冲刺反向', bossId: 'heiyu', boss: '沉舟守主', mech: ['weed', 'fog'], poems: ['更深水凉，浮子沉停', '四更熬到，手里还稳'] },
+      duanqiao: { name: '断桥', rule: '断桥残桩密布，鱼冲刺不反向引竿就缠线；雷雨照旧', short: '断桥桩密·冲刺反向', bossId: 'heiyu', boss: '断桥守主', mech: ['weed'], poems: ['断桥横卧，水声更沉', '熬过断桥，天就快亮了'] }
+    },
+    4: {
+      anjiao: { name: '暗礁', rule: '龙庭前暗礁林立，鱼冲刺不反向引竿就刮线；连收线照样结霜', short: '暗礁林立·冲刺反向', bossId: 'longxu', boss: '暗礁守主', mech: ['weed'], poems: ['暗礁如齿，线不敢松', '天将破晓，再收一钩'] }
+    }
   };
-  /* 2a-2a：该更是否进了险路水面变体（rogueRun.variants 局内状态，缺省为空 → 旧档 / 旧流程读出来按主线） */
-  function rogueVariantOn(i) { return !!(rogueRun && rogueRun.variants && R_VARIANTS[i] && rogueRun.variants[i]); }
+  const R_VARIANT_FIRST = {}; for (const k in R_VARIANTS) R_VARIANT_FIRST[k] = Object.keys(R_VARIANTS[k])[0];
+  /* 该更当前生效的变体 key（局内状态 rogueRun.variants[更次]；旧值 1 → 首个变体；缺省空 = 主线） */
+  function rogueVariantKey(i) {
+    const r = rogueRun; if (!r || !r.variants || !R_VARIANTS[i]) return '';
+    const v = r.variants[i]; if (!v) return '';
+    return v === 1 ? R_VARIANT_FIRST[i] : v;
+  }
+  function rogueVariant(i) { const k = rogueVariantKey(i); return k && R_VARIANTS[i][k] ? R_VARIANTS[i][k] : null; }
+  /* 2a-2a：该更是否进了险路水面变体（缺省为空 → 旧档 / 旧流程读出来按主线） */
+  function rogueVariantOn(i) { return !!rogueVariant(i); }
+  /* 2a-2b：变体机制开关（weed 钻草 / fog 雾重）与「某更某侧可进池的变体 key」（按更次过滤） */
+  function rogueVariantMech(i, m) { const v = rogueVariant(i); return !!(v && v.mech && v.mech.includes(m)); }
+  function rogueVariantKeys(st, side) { const T = R_VARIANTS[st]; return T ? Object.keys(T).filter(k => (T[k].side || 'risk') === side) : []; }
   /* 2a-2a：按「主线 or 变体」取该更水面数据——所有显示水面名 / 规则 / 短标签 / 守主名 / 题词的读取点统一走这里 */
   function rogueStage(i) {
-    const S = R_STAGES[i];
-    return rogueVariantOn(i) ? Object.assign({}, S, R_VARIANTS[i]) : S;
+    const S = R_STAGES[i], v = rogueVariant(i);
+    return v ? Object.assign({}, S, v) : S;
   }
   function rogueStagePoems(i) {
     const S = rogueStage(i);
@@ -9822,7 +9958,7 @@ const SceneArt = (() => {
   };
   function bossQuote(kind) {
     const pool = BOSS_QUOTES[kind];
-    return pool[Math.floor(Math.random() * pool.length)].replace('{boss}', BOSS_NAME);
+    return pool[Math.floor(Math.random() * pool.length)].replace('{boss}', wBossName()); // 2a-2b：{boss} 按本局 Boss 池变体取名（关底题字只在现形后出）
   }
 
   /* v13：存档默认模板 + 迁移。规矩同主存档 migrateSave——defaultSave 与字段表必须同步扩，
@@ -9935,29 +10071,59 @@ const SceneArt = (() => {
   /* 2a-2a：题词补显——rogueOpenLayer 打开面板时会收起诗笺（#poemNote 的 show 当场被摘、1.1s 过渡起不来），肉鸽里换更题词实际从未显示；
      这里记下每更第一次出的题词，钓点选完（rogueStartEncounter 关面板）时补显一次 */
   let roguePoemStage = -1, roguePoemPending = '';
-  function rogueApplyStage(i, quiet) {
+  /* quiet = 夜路抉择未选前不先出主线 / 变体题词；road = 2a-2b 非分叉换更的「路上小事件」一句（有值则顶替本更题词） */
+  function rogueApplyStage(i, quiet, road) {
     const S = R_STAGES[i];
     Sound.setMode(S.music);
     setTimeAttr(S.music);
     /* 2a-2a：题词按「主线 or 变体」取（R_VARIANTS[i].poems 优先）；quiet = 夜路抉择未选前不先出主线题词 */
     if (!quiet) {
       const P = rogueStagePoems(i);
-      const poem = P ? P[Math.random() < 0.35 ? 1 : 0] : '';
+      const poem = road || (P ? P[Math.random() < 0.35 ? 1 : 0] : '');
       showPoem(poem); // 2a-1：写景版默认，人情版随机轮换
-      if (roguePoemStage !== i) { roguePoemStage = i; roguePoemPending = poem; }
+      if (road || roguePoemStage !== i) { roguePoemStage = i; roguePoemPending = poem; }
     }
     rogueApplyPal(R_PAL[i] || PALETTES.night);
-    /* 2b-B：天气氛围绑定更次；沉舟险路变体（rogueRun.wxFog，2a-2a 拼入时置位）→ 雾重 */
-    /* 2a-2b：天象覆盖更次默认——雾重走同一条 fogBoost 口子（沉舟 wxFog 同根）；雷雨强推雷雨氛围；风紧雨丝风角变大+风声 / 寒露雪更密 / 死水无粒子 走 Weather.sky 天象口子 */
-    const wOm = rogueRun && rogueRun.w_omen;
-    Weather.setForStage(i, { fogBoost: !!(rogueRun && (rogueRun.wxFog || wOm === 'wuzhong' || (rogueRun.variants && rogueRun.variants[3] && i === 3))), force: wOm === 'leiyu' ? 'storm' : (wOm === 'hanlu' && i <= 2 ? 'snowfall' : undefined) });
-    Weather.setSky(wOm === 'fengjin' ? { wind: 1 } : wOm === 'hanlu' ? { snow: 1 } : wOm === 'sishui' ? { dead: 1 } : null);
+    /* 2b-B：天气氛围绑定更次（更次默认 < 天象覆盖 < 特殊机制）。
+       2a-2b：收敛到 W_TABLE——omen = 本局天象 key（force / sky / fog 全在表里），fogBoost = 该更水面变体带雾（沉舟 / 暗渠）；
+       不再在这里判「某天象 = 某天气」 */
+    const w = Weather.setForStage(i, { omen: rogueRun && rogueRun.w_omen, fogBoost: rogueVariantMech(i, 'fog') });
+    Weather.setSky(w.sky);
     rogueRefreshBar();
   }
   function rogueSay(txt, dur = 2.2) {
     el.rogueMsg.textContent = txt;
     el.rogueMsg.classList.add('show');
     rogueMsgT = dur;
+  }
+  /* ============================================================
+   *  2a-2b：雷击统一事件入口（接口冻结，供 2b 消费）
+   *  - 唯一判定入口 rogueBoltTick(F, dt)：倒计时 → 警告（rogueWarnFlash「雷！松手！」）→ 到点闪白（rogueStrikeFlash）→ 落雷结算；
+   *    fightTick 只调它，不在别处写第二份判定。块内数值与三句文案一字不动。
+   *  - 三段事件 rogueBoltEmit('warn' | 'flash' | 'strike', data) 广播给监听者；
+   *    'cancel' = 警告层被清（上岸 / 失手 / 离场 / 换更 / 开竿），2b 据此收自己的表现。
+   *  - 2b 只许 Rogue.bolt.on(fn) 监听做表现，不许重写判定。监听器异常吞掉，不影响判定。
+   * ============================================================ */
+  const wBoltLs = [];
+  function rogueBoltEmit(phase, data) { for (const fn of wBoltLs.slice()) { try { fn(phase, data || {}); } catch (e) { } } }
+  function rogueBoltTick(F, dt) {
+    if (F.rgFlash > 0) {
+      F.rgFlash -= dt;
+      if (F.rgFlash <= 0) {
+        F.rgBolt = rand(4, 7);
+        rogueStrikeFlash();
+        rogueBoltEmit('flash', { stage: F.rg.stage });
+        Sound.sfx.jump(0.8);
+        if (rogueHas('thunder')) { F.stamina -= 25; rogueSay('雷劈在鱼身上！', 1.8); rogueBoltEmit('strike', { result: 'fish', stamina: 25 }); }
+        else if (F.reeling) { F.tension += 48; rogueSay('轰——雷顺着线上来了！', 1.8); rogueBoltEmit('strike', { result: 'line', tension: 48 }); }
+        else { rogueSay('躲过去了', 1.4); rogueBoltEmit('strike', { result: 'dodge' }); }
+      }
+    } else if ((F.rgBolt -= dt) <= 0) {
+      F.rgFlash = 0.9 + (rogueHas('calm') ? 0.8 : 0) + (rogueHas('boot') ? 0.35 : 0) + (rogueRun && rogueRun.slowbolt ? 0.5 : 0);
+      rogueWarnFlash();
+      rogueBoltEmit('warn', { flash: F.rgFlash });
+      Sound.sfx.turnWarn();
+    }
   }
   function rogueWarnFlash() {
     const rf = el.rogueFlash;
@@ -9970,8 +10136,12 @@ const SceneArt = (() => {
     Weather.bolt(true); // 2b-B：雷击共用同一事件——云亮 / 整屏闪 / 雷声跟着机制走，不另发闪白
     setTimeout(() => { if (tok === rogueStrikeToken) rf.className = 'rogue-flash'; }, 190);
   }
-  /* 2a-1b 抓虫：所有 rogueHideFlash 清场点（开竿 / 上岸 / 离场 / 换更 / 面板 / 退出一夜垂钓）一并清掉绿字闪现药丸，state 切换零残留 */
-  function rogueHideFlash() { rogueStrikeToken++; el.rogueFlash.className = 'rogue-flash'; clearFlashBig(); }
+  /* 2a-1b 抓虫：所有 rogueHideFlash 清场点（开竿 / 上岸 / 离场 / 换更 / 面板 / 退出一夜垂钓）一并清掉绿字闪现药丸，state 切换零残留
+     2a-2b：警告层被清时广播 'cancel'（只在层开着时发） */
+  function rogueHideFlash() {
+    if (el.rogueFlash.classList.contains('on')) rogueBoltEmit('cancel');
+    rogueStrikeToken++; el.rogueFlash.className = 'rogue-flash'; clearFlashBig();
+  }
   function rogueToggleSound() {
     RM.sound = RM.sound === false;
     rogueSave();
@@ -10015,11 +10185,20 @@ const SceneArt = (() => {
     }
     if ((state === 'fight' || state === 'hookset') && rogueEnc && rogueEnc.kind === 'boss') rule = '关底守主 · ' + rule;
     if (state === 'fight' && fight && fight.frost > 0.5) rule += ` · 霜 ${Math.round(fight.frost)}`;
-    /* 2a-2b：天象顶栏常驻——短语拼在规则行尾，悬停 title 给一句话效果 */
+    /* 2a-2b：天象顶栏常驻——短语拼在规则行尾；点按 / 悬停看效果详情（有本局天象时 rbRule.omen 才可点，见下方监听） */
     const wOm = wOmen();
-    if (wOm) { rule += ` · 天象·${wOm.name}`; el.rbRule.title = `天象·${wOm.name}：${wOm.tip}`; }
+    el.rbRule.classList.toggle('omen', !!wOm);
+    if (wOm) { rule += ` · 天象·${wOm.name}`; el.rbRule.title = `天象·${wOm.name}：${wOm.tip}`; } else el.rbRule.title = '';
     el.rbRule.textContent = rule;
   }
+  /* 2a-2b：顶栏天象词条点按 → 用现有 #rogueMsg 浮字播一句效果详情（沿用现有组件，不新造 UI） */
+  if (el.rbRule) el.rbRule.addEventListener('click', e => {
+    e.stopPropagation();
+    const o = rogueOn && wOmen();
+    if (!o) return;
+    ensureAudio(); Sound.sfx.click();
+    rogueSay(`天象·${o.name}：${o.tip}`, 3.2);
+  });
 
   /* ---------- 独立界面层 ---------- */
   function rogueCloseLayer(now) {
@@ -10128,29 +10307,35 @@ const SceneArt = (() => {
     });
   }
   /* ============================================================
-   *  2a-2b：天象 9 条（8 参数 + 雷雨）——开局随机 1 条，今夜卡片 + 顶栏常驻；全部走参数，不建新机制。
-   *  Boss 池 3 变体——复用黑影系统（无新美术），行为参数区分；开局屏只给模糊线索，买守主情报（bossIntel）后才显示真名。
-   *  开局随机事件 6 个——文案按验收批注第六节定稿（含 4 处批注改动），与「今夜」卡片同屏三选一；赊账 = 鳞片可为负，还清前不能买夜市（结算不为负口径不变）。
-   *  新变量一律 w_（weather/omen）/ ev_（event）前缀，避免撞既有名（任务书第五节）。
+   *  2a-2b（批次 2a-2b 收口）：今夜天象——设计案 8.0-13 ① 首批 8 条（月黑 / 雾重 / 风紧 / 涨水 / 寒露 / 鱼汛 / 月圆 / 死水，参数见设计案 158 行）
+   *  + 沿用 2a-2a 已验收口径的「雷雨」（第 9 条，四更外也有雷击；出单方若要收口到 8 条只删 leiyu 一行）。
+   *  开局随机 1 条 → 「今夜」卡片 + 顶栏常驻（点按看效果）；效果全部挂参数（读取处见各 w_omen 判定），不建新机制。
+   *  Boss 池 3 变体（8.0-13 ②）——复用黑影系统（无新美术），行为参数区分（setupFight 内）；开局屏只给模糊线索，买守主情报（bossIntel → wIntel）后才显真名。
+   *  开局随机事件 6 个（A3）——沿用 hotfixF 已验收的「今夜卡片同屏三选一」版（与赊账下限 w_creditFloor 联动），每局抽 1 条；未改为纯被动播报，见收版报告偏差项。
+   *  新变量一律 w_（weather/omen）/ ev_（event）前缀，避免撞既有名。
    * ============================================================ */
   const W_OMENS = {
     yuehei:    { name: '月黑', tip: '稀鱼权重 ×1.5，起手张力 +10%' },
-    wuzhong:   { name: '雾重', tip: '假口 ×1.5，预兆 −0.15 秒' }, // 与沉舟变体 wxFog 同根：雾渲染走同一条 fogBoost 口子
+    wuzhong:   { name: '雾重', tip: '假口 ×1.5，预兆 −0.15 秒' }, // 与险路变体雾重同根：雾渲染走同一条 fogBoost 口子（W_TABLE.omen.wuzhong.fog）
     fengjin:   { name: '风紧', tip: '鱼冲刺更猛，鳞 +20%' },
     zhangshui: { name: '涨水', tip: '每更阈值 −1，线压力 +10%' },
     hanlu:     { name: '寒露', tip: '二更起结霜提前，鱼体力 +10%' },
     yuxun:     { name: '鱼汛', tip: '小鱼群多，上岸鳞 −1，线 +1' },
     yueyuan:   { name: '月圆', tip: '完美窗口 +15%，奇物弹窗每更只 1 次' },
     sishui:    { name: '死水', tip: '无奇遇，夜市货 −2，鳞 +25%' },
-    leiyu:     { name: '雷雨', tip: '一夜雷声——关底前有雷击' } // 复用 rogueWarnFlash/StrikeFlash，不新做演出；关底（stage 4）不给雷击，沿用引雷针旧门同口径
+    leiyu:     { name: '雷雨', tip: '一夜雷声——关底前有雷击' } // 沿用 2a-2a 已验收口径（第 9 条）：复用 rogueBoltTick，不新做演出；关底（stage 4）不给雷击
   };
+  /* Boss 池：key / name（情报到手才显）/ clue（开局屏线索句，不带名）/ intel（情报句，wIntel 播报）/ frostFrom（关底第几阶段起额外结霜；undefined = 默认三阶段） */
   const W_BOSSES = [
-    { key: 'shuangji', name: '霜脊白蛟', clue: '水下有声，如磨如锉' },
-    { key: 'xuanbing', name: '玄冰鳌',   clue: '水面夜夜凝着碎冰碴' },
-    { key: 'mojiao',   name: '墨蛟王',   clue: '黑影一沉一起，路数不定' }
+    { key: 'shuangji', name: '霜脊白蛟', clue: '水下有声，如磨如锉', intel: '三段连冲，尾一甩就结霜' },
+    { key: 'xuanbing', name: '玄冰鳌',   clue: '水面夜夜凝着碎冰碴', intel: '慢而重，张力尖峰大，二阶段起就结霜', frostFrom: 2 },
+    { key: 'mojiao',   name: '墨蛟王',   clue: '黑影一沉一起，路数不定', intel: '假口多，冲刺会变向' }
   ];
   function wOmen() { return rogueRun && rogueRun.w_omen ? W_OMENS[rogueRun.w_omen] : null; }
-  function wBossName() { const b = W_BOSSES.find(x => x.key === (rogueRun && rogueRun.w_boss)); return b ? b.name : BOSS_NAME; }
+  function wBoss() { return W_BOSSES.find(x => x.key === (rogueRun && rogueRun.w_boss)) || W_BOSSES[0]; }
+  function wBossName() { return wBoss().name; }
+  /* 2a-2b：买守主情报统一入口——置 bossIntel + 播一句情报句（真名 + 路数）；夜市 / 奇遇 / 夜路 / 开局事件各处都走这里 */
+  function wIntel(r) { if (!r) return; r.bossIntel = true; rogueSay(`守主是「${wBossName()}」——${wBoss().intel}`, 3); }
   /* 2a-2b：开局事件 6 个（文案定稿，批注改 4 处已并入）：起手松紧走 wineNext/tensionNext，收线 3 竿走 evReel3（+20%），「下一竿必完美」「蓄力减速 20%」「夜市每件 −1」走 3 个一次性旗标 */
   const W_EVENTS = [
     { name: '路边摊', opts: [
@@ -10161,7 +10346,7 @@ const SceneArt = (() => {
     { name: '野猫叼来的', opts: [
       { label: '摸摸猫头，猫打呼噜', note: '鳞片 +2', ico: '猫', fx: r => { rogueGain(2); } },
       { label: '收下布包，里头几片旧鳞', note: '鳞片 +3｜下一竿起手张力更紧 1 竿', ico: '包', fx: r => { rogueGain(3); r.tensionNext += 1; } },
-      { label: '跟猫走一趟', note: '守主线索（预兆变长）｜下一竿起手张力更紧 1 竿', ico: '猫', cls: 'night', fx: r => { r.bossIntel = true; r.tensionNext += 1; } } // 批注改 4：线索不白给
+      { label: '跟猫走一趟', note: '守主线索（预兆变长）｜下一竿起手张力更紧 1 竿', ico: '猫', cls: 'night', fx: r => { wIntel(r); r.tensionNext += 1; } } // 批注改 4：线索不白给
     ] },
     { name: '借你一竿', opts: [
       { label: '谢过老者', note: '下一竿必完美', ico: '竿', fx: r => { r.evPerfectNext = true; } },
@@ -10169,7 +10354,7 @@ const SceneArt = (() => {
       { label: '借竿又借线', note: '收线 +20%（3 竿）', cost: '赊 3 鳞', ico: '线', fx: r => { r.evReel3 = 3; r.got = Math.max(w_creditFloor(), r.got - 3); } }
     ] },
     { name: '水边旧签', opts: [
-      { label: '收好旧签', note: '守主线索（预兆变长）', ico: '签', fx: r => { r.bossIntel = true; } },
+      { label: '收好旧签', note: '守主线索（预兆变长）', ico: '签', fx: r => { wIntel(r); } },
       { label: '求个新签', note: '完美窗口 +15%（整局）', cost: '赊 2 鳞', ico: '签', fx: r => { r.evWinAll = (r.evWinAll || 0) + 0.15; r.got = Math.max(w_creditFloor(), r.got - 2); } },
       { label: '捐点香火', note: '鳞片 +2', ico: '香', fx: r => { rogueGain(2); } }
     ] },
@@ -10180,22 +10365,25 @@ const SceneArt = (() => {
     ] },
     { name: '更夫报更', opts: [
       { label: '问声几更', note: '完美窗口 +10%（整局）', ico: '更', fx: r => { r.evWinAll = (r.evWinAll || 0) + 0.10; } }, // 批注改 3
-      { label: '塞几个铜钱', note: '守主线索（预兆变长）', cost: '赊 2 鳞', ico: '钱', fx: r => { r.bossIntel = true; r.got = Math.max(w_creditFloor(), r.got - 2); } },
+      { label: '塞几个铜钱', note: '守主线索（预兆变长）', cost: '赊 2 鳞', ico: '钱', fx: r => { wIntel(r); r.got = Math.max(w_creditFloor(), r.got - 2); } },
       { label: '听更夫讲古', note: '下一次抛竿蓄力条减速 20%', cost: '赊 1 鳞', ico: '梆', fx: r => { r.evSlowCast = true; r.got = Math.max(w_creditFloor(), r.got - 1); } }
     ] }
   ];
-  /* 2a-2b：「今夜」卡片——入夜出钓前一屏，三行：天象 / 首更鱼汛 / 守主线索（模糊）；开局事件与卡片同屏三选一。天象与 Boss 线索与开局抽签同源，不重复抽 */
+  /* 2a-2b：「今夜」卡片（A3 今夜卡片 = 开局屏）——一屏看全：天象 / 首更鱼汛 / 守主线索（模糊，不带名）/ 开局事件（三选一，抽 1 条）。
+     天象与 Boss 与开局事件与抽签同源（rogueStartRun 抽好），不重复抽；选完进钓点 */
   function wTonightCard() {
     const r = rogueRun;
     if (!r) { rogueHub(); return; }
     const om = W_OMENS[r.w_omen] || W_OMENS.yuehei;
     const tide = rogueTide(0);
     const tideLine = tide ? `【首更鱼汛】旺发·${SPECIES_BY_ID[tide.boom].name}｜绝迹·${SPECIES_BY_ID[tide.gone].name}` : '【首更鱼汛】风平浪静';
-    const bossLine = r.bossIntel ? `【守主】「${wBossName()}」——路数已摸清` : `【守主线索】${(W_BOSSES.find(x => x.key === r.w_boss) || W_BOSSES[0]).clue}`;
+    const bossLine = r.bossIntel ? `【守主】「${wBossName()}」——路数已摸清` : `【守主线索】${wBoss().clue}`;
+    const nodeLine = `【夜路】本夜分叉 ${r.crossNodes.length} 处（赶路时见分晓）`;
     const ev = W_EVENTS[Math.floor(Math.random() * W_EVENTS.length)];
+    r.evName = ev.name; // 2a-2b：本局开局事件名（测试 / 报告读口）
     rogueOpenLayer('tonight', {
       title: `今夜 · 出钓前（${ev.name}）`,
-      sub: `【天象】${om.name} —— ${om.tip}<br>${tideLine}<br>${bossLine}`,
+      sub: `【天象】${om.name} —— ${om.tip}<br>${tideLine}<br>${bossLine}<br>${nodeLine}`,
       seal: '今夜',
       items: ev.opts.map(o => ({
         label: o.label, note: o.note, cost: o.cost || '', ico: o.ico, cls: o.cls || '',
@@ -10214,14 +10402,15 @@ const SceneArt = (() => {
       /* hotfix2 新增：successStreak 连竿计数 / potBet 赌鳞罐 / zhenUsed 镇湖石每趟一次 / fromGreedy 贪水标记 */
       successStreak: 0, potBet: false, zhenUsed: false, fromGreedy: false, fromGreedyPend: false,
       talents: [], skills: [], skillCd: {}, rod: null, bloodAcc: 0, pavHealed: false, inPav: false, firstRarePend: false, freeSlipUsed: {}, bossRetry: 0, /* hotfix6：守主记仇层数 */
-      /* 2a-2a 新增局内状态（不进局外存档；缺省即空 = 主线 / 无鱼汛）：variants = 险路水面变体标记；tides = 每更鱼汛 { boom, gone } */
+      /* 2a-2a 新增局内状态（不进局外存档；缺省即空 = 主线 / 无鱼汛）：variants = 险路水面变体标记（2a-2b 起存变体 key）；tides = 每更鱼汛 { boom, gone } */
       variants: {}, tides: {},
-      /* 2a-2b 新增局内状态（不进局外存档）：w_omen = 天象；w_boss = 关底 Boss 变体；ev_* = 开局事件旗标 */
-      w_omen: '', w_boss: '', evPerfectNext: false, evStaCut: false, evReel3: 0, evRareNext: false, evMarketOff: false, evSlowCast: false, evWinAll: 0, marketOffActive: false };
+      /* 2a-2b 新增局内状态（不进局外存档）：w_omen = 天象；w_boss = 关底 Boss 变体；ev_* = 开局事件旗标；crossNodes = 本夜分叉节点（换更 1~3 里的 2~3 个；裁决⑦：四→五不分叉） */
+      w_omen: '', w_boss: '', crossNodes: [], evPerfectNext: false, evStaCut: false, evReel3: 0, evRareNext: false, evMarketOff: false, evSlowCast: false, evWinAll: 0, marketOffActive: false };
     const r = rogueRun;
-    /* 2a-2b：天象 / Boss 变体开局抽签（与今夜卡片同源，不重复抽）；鱼汛天象开局线 +1 */
+    /* 2a-2b：天象 / Boss 变体开局抽签（与今夜卡片同源，不重复抽）；鱼汛天象开局线 +1；分叉节点随机撒 2~3 个 */
     { const wk = Object.keys(W_OMENS); r.w_omen = wk[Math.floor(Math.random() * wk.length)]; }
     { r.w_boss = W_BOSSES[Math.floor(Math.random() * W_BOSSES.length)].key; }
+    r.crossNodes = wRollCrossNodes();
     if (r.w_omen === 'yuxun') r.lines++;
     rogueRestock(); // hotfix3：开局进一批货（路上的夜市摊），进歇脚亭时再重置
     rogueTideEnter(0); // 2a-2a：开局进一更洗一次鱼汛
@@ -10337,29 +10526,37 @@ const SceneArt = (() => {
     const r = rogueRun;
     if (!rogueOn || !r) { rogueHub(); return; }
     const S = rogueStage(r.stage); // 2a-2a：钓点面板标题 / 规则按主线 or 变体
-    /* 2a-2a：进有变体的更、夜路抉择未选前不先出题词（选完路 rogueSpots 再出对应题词） */
-    rogueApplyStage(r.stage, R_VARIANTS[r.stage] && r.stage > (r.crossed || 0));
+    /* 2a-2b（修订说明⑤）：换更时按本夜分叉节点决定——命中节点 → 弹「夜路抉择」（有变体的更，题词留到选完路 rogueSpots 再出）；
+       未命中 → 自动推进，插一句路上小事件（顶替本更题词，钓点头标也带一行） */
+    const isNew = r.stage > (r.crossed || 0);
+    if (isNew) r.crossed = r.stage;
+    const node = isNew && wIsNode(r.stage);
+    const road = isNew && !node ? W_ROAD_LINES[Math.floor(Math.random() * W_ROAD_LINES.length)] : '';
+    rogueApplyStage(r.stage, isNew && node && !!R_VARIANTS[r.stage], road);
     rogueHideFlash();
     gotoState('idle');
-    if (r.stage > (r.crossed || 0)) { r.crossed = r.stage; rogueCross(); return; }
+    if (isNew && node) { rogueCross(); return; }
     /* v13：进度条达标 → 弹歇脚亭（一/二更换更，三更尽头迎战关底） */
     if ((r.prog || 0) >= stageThr(r.stage)) { roguePavilion(); return; }
     const head = `${S.watch} · ${S.name}`;
     /* 2a-2a：钓点头标加一行「今更鱼汛：旺发·XX｜绝迹·XX」（无鱼汛不出行；nowrap 单行） */
     /* hotfixF：翻花旗标在回钓点面板时清掉（鱼跑了不带到下一竿） */
     r.fxFanPend = false;
+    r.spotFakeMul = 0; r.spotTensCut = 0; r.spotFakeHalf = false; r.spotArriveAdd = 0; /* F4：钓点旗标回面板即清 */
     const tide = rogueTide(r.stage);
     const tideLine = tide ? `<br><span class="rg-tide">今更鱼汛：旺发·${SPECIES_BY_ID[tide.boom].name}｜绝迹·${SPECIES_BY_ID[tide.gone].name}</span>` : '';
-    const sub = `线 ${'❙'.repeat(Math.max(0, r.lines))} · 本趟鳞片 ${r.got} · 更进度 ${Math.min(r.prog || 0, stageThr(r.stage))}/${stageThr(r.stage)}<br>${S.rule}${tideLine}`;
+    /* 2a-2b：守主情报到手后钓点头标常显一句情报句（真名 + 路数）；非分叉换更带一行「赶路」小事件 */
+    const intelLine = r.bossIntel ? `<br><span class="rg-tide">守主线索已明：「${wBossName()}」——${wBoss().intel}</span>` : '';
+    const roadLine = road ? `<br><span class="rg-tide">赶路：${road}</span>` : '';
+    const sub = `线 ${'❙'.repeat(Math.max(0, r.lines))} · 本趟鳞片 ${r.got} · 更进度 ${Math.min(r.prog || 0, stageThr(r.stage))}/${stageThr(r.stage)}<br>${S.rule}${tideLine}${intelLine}${roadLine}`;
     const foot = [{ label: '收竿回岸 · 结算鳞片', onClick: () => rogueEnd(false) }];
+    /* hotfix5：小贩随机摆摊——出摊才出现；12-26 主人反馈：不再钉在左下角当固定按钮，混进本竿选项里（位置随机） */
+    const items = rogueOffer();
+    if (r.vendor) items.splice(1 + Math.floor(Math.random() * items.length), 0, { label: '夜市 · 水畔小贩', note: '水畔有人点着灯摆摊 · 这一会儿才在', ico: '市', onClick: () => rogueShop(false) });
     rogueOpenLayer('spots', {
       title: head, sub,
-      items: rogueOffer(),
-      foot: [
-        /* hotfix5：小贩随机摆摊——出摊才显示入口 */
-        ...(r.vendor ? [{ label: '夜市 · 水畔小贩', onClick: () => rogueShop(false) }] : []),
-        ...foot
-      ]
+      items,
+      foot
     });
   }
   /* 2a-1（8.0-12）：钓点水面 8 选 → 3 选：1 稳（静水 / 鱼群按竿轮换）+ 1 险（翻花 / 贪水 / 暗流按更次轮换）+ 1 遇（奇遇 / 沉影 / 古桩随机），
@@ -10368,6 +10565,10 @@ const SceneArt = (() => {
   function rogueOffer() {
     const r = rogueRun, key = r.stage + '-' + r.cast;
     const all = {
+      /* F4：遇槽占位 +3（文案待换） */
+      lantern: { label: '灯船', note: '远处一盏船灯', ico: '灯', onClick: () => { r.cast++; rogueGain(2); const w = Math.random() < 0.5; if (w) r.wineNext = Math.min(SHOP_CAP, (r.wineNext || 0) + 1); rogueSpots(); rogueSay(w ? '灯影暖手——下一竿起手更松' : '船灯远了', 2); } },
+      reed: { label: '芦笛', note: '笛声安鱼', ico: '笛', onClick: () => { r.spotFakeHalf = true; rogueStartEncounter('small'); } },
+      coffin: { label: '浮棺', note: '水面漂过一口旧棺', ico: '棺', onClick: () => { if (Math.random() < 0.5) { r.cast++; roguePick('捞起棺中旧物', '挑一件带走'); } else { r.spotArriveAdd = 1; rogueStartEncounter('small'); rogueSay('惊了鱼——这一竿咬口慢些', 2); } } },
       shade: { label: '沉影', note: '说不准是什么……', ico: '沉', onClick: () => {
         /* 2a-1：影签 / 夜行套效 / 沉影加倍 → 沉影必出匣；夜行套效匣中必是珍品以上且下一尾沉影鳞片 ×1.5 */
         const chest = rogueHas('shadow') || rogueHas('shadowx') || relicSet('night');
@@ -10393,7 +10594,7 @@ const SceneArt = (() => {
       r.offerKey = key;
       /* hotfix5：水畔小贩随机摆摊——每次新面板 35% 概率出摊（歇脚亭夜市不受影响，保底渠道还在） */
       r.vendor = Math.random() < 0.35;
-      const meet = ['shade', 'stake'];
+      const meet = ['shade', 'stake', 'lantern', 'reed', 'coffin']; /* F4：遇槽扩池 */
       /* 2a-2b：天象——死水无奇遇（不进「遇」位）；鱼汛小鱼群多（静水位过半改出鱼群） */
       if (!r.evDone[r.stage] && r.w_omen !== 'sishui') meet.push('event');
       for (let i = meet.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)), t = meet[i]; meet[i] = meet[j]; meet[j] = t; }
@@ -10407,11 +10608,20 @@ const SceneArt = (() => {
     const meet = o.meet.map(k => k === 'event'
       ? { label: '奇遇', note: '水边有人有事，有故事', cls: 'night', ico: '遇', onClick: () => rogueEvent(r.stage) }
       : all[k]);
-    return [
+    /* F4：新钓点；遇鱼档位按 小:大:稀 权重抽 */
+    const by = (s1, b, d) => { const x = Math.random() * (s1 + b + d); return x < s1 ? 'small' : x < s1 + b ? 'big' : 'odd'; };
+    const spots = [
       o.stable === 'school' ? all.school : { label: '静水', note: '鱼小好拿 · 0~1 鳞，无奇物', ico: '静', onClick: () => rogueStartEncounter('small') },
       o.risk === 'big' ? { label: '翻花', note: '大家伙 · 4 鳞，完美收线才挑一件奇物', ico: '翻', onClick: () => { r.fxFanPend = true; r.bonus = { got: w_TUNE.fanBonus }; rogueStartEncounter('big'); } } : all[o.risk],
-      ...meet
+      ...meet,
+      /* F4：回水湾 / 石梁下 */
+      { label: '回水湾', note: '假口多 · 但水底的讲究也多', ico: '湾', onClick: () => { r.spotFakeMul = 2; rogueStartEncounter(by(1, 1, 2)); } },
+      { label: '石梁下', note: '大家伙扎堆 · 线要吃更狠的劲', ico: '梁', onClick: () => { r.spotTensCut = 50; rogueStartEncounter(by(1, 3, 1)); } }
     ];
+    /* F4：顺序打乱，同一竿内固定 */
+    o.rank = o.rank || {};
+    spots.forEach(it => { if (!(it.label in o.rank)) o.rank[it.label] = Math.random(); });
+    return spots.sort((a, b) => o.rank[a.label] - o.rank[b.label]);
   }
   /* 过一关后的夜路抉择——2a-1（8.0-12）：只在换更分叉处出现，4 对（一→二 / 二→三 / 三→四 / 四→五），每对稳 / 险各一（大肥鱼 12-24 返工版） */
   const R_CROSS = [
@@ -10421,6 +10631,32 @@ const SceneArt = (() => {
     /* 对 4（四→五）：稳·避晨露「稳走慢收，鳞片 +3｜无」／险·抢晨口——大肥鱼追加单终版 */
     { safe: ['避晨露', '稳走慢收，鳞片 +3'], risk: ['抢晨口', '抢最后一口，鳞片 +5｜起手张力更紧 3 竿'] }
   ];
+  /* ============================================================
+   *  2a-2b（修订说明⑤）：稳险分叉随机化
+   *  - 每局在三次换更（1~3）里随机撒 2~3 个分叉节点（位置随机不重复），存 rogueRun.crossNodes；【裁决⑦ 12-26：四→五不分叉，原为 1~4】
+   *    wIsNode(st) 只认 1~3 且在表内的更次（可达性硬验收：节点不落五更 / 关底，不落 0）。
+   *  - 非分叉换更自动推进，插一句路上小事件（W_ROAD_LINES 6 句，风格贴换更题词）。
+   *  - 分叉两侧水面变体进随机池：险侧从 R_VARIANTS[本更]（按更次过滤）随机抽 1 个；稳侧暂无变体 = 主线。
+   * ============================================================ */
+  function wRollCrossNodes() {
+    /* 裁决⑦（12-26 主人拍板）：四→五那一程不分叉，直奔关底——pool 由 [1,2,3,4] 收为 [1,2,3]；R_CROSS[3]（避晨露 / 抢晨口）原样保留不删 */
+    const pool = [1, 2, 3], n = Math.min(pool.length, 2 + (Math.random() < 0.5 ? 1 : 0)), out = [];
+    for (let i = 0; i < n; i++) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    return out.sort((a, b) => a - b); // 升序存：抉择面板「本夜分叉第 k/n 处」按赶路顺序编号
+  }
+  function wIsNode(st) {
+    const r = rogueRun; if (!r) return false;
+    if (!Array.isArray(r.crossNodes)) r.crossNodes = wRollCrossNodes(); // 自愈：缺字段的旧流程补撒一次（旧档不崩）
+    return st >= 1 && st <= 3 && r.crossNodes.includes(st); // 裁决⑦：只认 1~3（四→五不分叉）
+  }
+  const W_ROAD_LINES = [
+    '更鼓敲过，路上的水汽重了些',
+    '远处有渔火一亮一灭，不知是谁家',
+    '芦苇里扑棱一声，惊起一只夜鹭',
+    '岸边系着一条空船，船底轻拍水面',
+    '露水打湿了裤脚，脚下更得小心',
+    '水声比上一程急了些，线也该紧着点'
+  ];
   function rogueCross() {
     const r = rogueRun;
     const pair = R_CROSS[Math.min(r.stage, R_CROSS.length) - 1] || R_CROSS[0];
@@ -10428,20 +10664,27 @@ const SceneArt = (() => {
     const all = [
       { label: `稳·${pair.safe[0]}`, note: pair.safe[1], ico: '稳', onClick: go(() => {
         if (r.stage === 1) rogueGain(2);                       // 一→二 绕岸走：鳞 +2
-        else if (r.stage === 2) r.bossIntel = 1;               // 二→三 拣灯火：守主预兆变长
+        else if (r.stage === 2) wIntel(r);                    // 二→三 拣灯火：守主情报（真名 + 路数，预兆随之变长）
         else if (r.stage === 3) r.wineNext += 2;               // 三→四 歇一刻：起手更松 2 竿
         else rogueGain(3);                                     // 四→五 避晨露（终版）：稳走慢收，鳞片 +3
       }) },
       { label: `险·${pair.risk[0]}`, note: pair.risk[1], ico: '险', cls: 'night', onClick: go(() => {
         if (r.stage === 1) { rogueGain(3); r.tensionNext = (r.tensionNext || 0) + 1; }   // 抄近道
         else if (r.stage === 2) { rogueGain(3); r.tensionNext = (r.tensionNext || 0) + 3; } // 闯暗流
-        else if (r.stage === 3) { rogueGain(4); r.tensionNext = (r.tensionNext || 0) + 2; if (!r.variants) r.variants = {}; r.variants[3] = 1;
-          /* 合并补刀：天气是进更时按「主线」设的，险路变体标记在这里才打——重设一次让「沉舟·雾重」赶得上 */
-          if (typeof Weather !== 'undefined' && Weather.setForStage) Weather.setForStage(3, { fogBoost: true }); } // 摸黑走（2a-2a：进四更水面变体「沉舟」，鳞 +4｜更紧 2 竿效果不变）
+        else if (r.stage === 3) { rogueGain(4); r.tensionNext = (r.tensionNext || 0) + 2; } // 摸黑走（鳞 +4｜更紧 2 竿）
         else { rogueGain(5); r.tensionNext = (r.tensionNext || 0) + 3; }                 // 抢晨口
+        /* 2a-2b（修订说明⑤）：险侧水面变体进随机池——按当前更次过滤（只抽 R_VARIANTS[本更]，抽不出别更的场景），同更次内随机抽 1 个
+           记进 r.variants[本更]；雾重 / 题词 / 规则由随后 rogueSpots → rogueApplyStage 统一取（W_TABLE），不再在这里手设天气 */
+        const vk = rogueVariantKeys(r.stage, 'risk');
+        if (vk.length) { if (!r.variants) r.variants = {}; r.variants[r.stage] = vk[Math.floor(Math.random() * vk.length)]; }
       }) }
     ];
-    rogueOpenLayer('cross', { title: '夜路抉择', sub: `下一程：${rogueStage(r.stage).name} · 线 ${r.lines} · 本趟鳞片 ${r.got}`, seal: '抉择', items: all }); // 2a-2a：水面名按主线 or 变体
+    /* 2a-2b：抉择面板标清节点位置与两侧水面（稳 = 主线；险 = 本更变体池随机），防「选了险却不知去向」 */
+    const ni = (r.crossNodes || []).indexOf(r.stage);
+    const vks = rogueVariantKeys(r.stage, 'risk');
+    const nextMain = R_STAGES[r.stage] ? R_STAGES[r.stage].name : '';
+    const nextLine = vks.length ? `稳路→${nextMain}｜险路水面随机：${vks.map(k => R_VARIANTS[r.stage][k].name).join(' / ')}` : `下一程：${nextMain}`;
+    rogueOpenLayer('cross', { title: '夜路抉择', sub: `本夜分叉第 ${ni + 1}/${(r.crossNodes || []).length} 处 · ${nextLine} · 线 ${r.lines} · 本趟鳞片 ${r.got}`, seal: '抉择', items: all });
   }
   /* 2a-1（8.0-11 / 12）：凡品自动入手（不弹窗，浮字「入手 · 名」）；只有珍品 / 孤品弹窗，2 选 1，每更最多弹 2 次（超出自动补偿 3 鳞 / 件）。
      一次「挑一件」= 从全池随机抽一件：抽到凡品直接给；抽到珍 / 孤才弹窗（候选只含珍 / 孤）。minTier：夜行套效的匣子只出珍品以上 */
@@ -10515,7 +10758,8 @@ const SceneArt = (() => {
   const R_SHOP_STOCK = { line: 2, relic: 2, wine: 1, pot: 1, ginger: 1, charcoal: 1, lamp: 1,
     cord: 2, charm: 1, dust: 1, pouch: 1, brew: 1, listen: 1, lifeline: 1, yank: 1, insist: 1, pincer: 1,
     /* hotfixF（F2）：高价货 15~25 鳞档（效果用现有钩子拼；每人每夜程限购 1 件，r.fxHighBought 局内状态） */
-    icefall: 1, moonch: 1, zhenscale: 1 };
+    icefall: 1, moonch: 1, zhenscale: 1,
+    incense: 1, float: 1, dew: 1, windlamp: 1, pearl: 1 }; /* F4 */
   /* hotfixF（F2）：奇物标价 9~12 鳞（原 6）——每件在本夜程内定死，回亭重新进货时再摇 */
   function relicCost(id) {
     const r = rogueRun;
@@ -10602,13 +10846,13 @@ const SceneArt = (() => {
       items: rogueShelfItems([ // 2a-2a：摆货洗牌——全量商品表照旧生成，再按 r.shelf 过滤摆出
         /* hotfixF（F2）：整体 ×1.5——note 里写新标价；奇物 / 高价货走 raw 实价 */
         mk('line', '一轴线', '补一条命 · 5 鳞', 3, '线', r.lines >= 7 ? '线囊已满' : '', () => { r.lines++; rogueSay('线囊又沉了一分', 1.6); }),
-        mk('relic', '无名奇物', '摊上淘一件 · 9~12 鳞', relicCost(), '淘', !pool.length ? '摊上没货了' : '', () => { const k = pool[Math.floor(Math.random() * pool.length)]; if (k) { r.relics.push(k); rogueSay(`淘到了「${RELICS[k][0]}」`, 2); Sound.sfx.upgrade(); } }, true),
+        mk('relic', '无名奇物', '摊上淘一件 · 9~12 鳞', relicCost(), '淘', !pool.length ? '摊上没货了' : '', () => { const k = pool[Math.floor(Math.random() * pool.length)]; if (k) { r.relics.push(k); Sound.sfx.upgrade(); /* 12-26 主人反馈：抽到什么要看得见——原先只有一句飘字，面板一关就没了；改成结果卡（夜市购买后会自动重摆货架，结果卡晚一步弹，免得被盖掉） */ setTimeout(() => { if (rogueOn && rogueRun === r) rogueOpenLayer('event', { title: '淘到了一件奇物', sub: `摊主从摊底摸出一样东西，用旧布一裹塞给你——<br>「${RELICS[k][0]}」 · ${RELICS[k][1]}`, seal: '奇物', items: [{ label: '收下 · 接着逛', cls: 'primary wide', ico: '收', onClick: () => rogueShop(false) }] }); }, 80); } }, true),
         mk('wine', '一碗老酒', '接下来两竿起手张力更松 · 6 鳞', 4, '酒', wineFull ? '喝不动了' : '', () => { addWine(2); rogueSay('喉头一热，手稳了', 1.8); }),
         mk('pot', '赌鳞罐', r.potBet ? '罐里已有你的 2 鳞——下竿见分晓' : '投 2 鳞进罐：下一竿成功结算翻倍，失手清零', 2, '罐', r.potBet ? '罐里已有你的鳞' : '', () => { r.potBet = true; rogueSay('两片鳞落进罐里——下一竿见分晓', 2); }),
         /* v12.6.1：夜市新商品三件；复用现有 run 标记与购买接口，不新增持久化字段。 */
         mk('ginger', '姜汤', '洗去连败手寒（配静心铃）· 下一竿起手更松 · 3 鳞', 2, '姜', !(r.failStreak > 0) ? '手不寒，不用喝' : wineFull ? '喝不动了' : '', () => { r.failStreak = 0; addWine(1); rogueSay('辣气顺喉，手不抖了', 1.6); }),
         mk('charcoal', '炭火', '接下来两竿起手更松，第三竿起手略紧 · 5 鳞', 3, '炭', wineFull ? '喝不动了' : tensFull ? '绷不住了' : '', () => { addWine(2); addTens(1); rogueSay('烤透了，手不僵，就是有点燥', 1.8); }),
-        mk('lamp', '守夜灯', '买守主情报：发力预兆 +0.35 秒；两竿起手张力 +12 · 6 鳞', 4, '灯', r.bossIntel ? '守主路数已摸清' : tensFull ? '绷不住了' : '', () => { r.bossIntel = 1; addTens(2); rogueSay('灯一亮，守主的路数也亮了', 2); }),
+        mk('lamp', '守夜灯', '买守主情报：发力预兆 +0.35 秒；两竿起手张力 +12 · 6 鳞', 4, '灯', r.bossIntel ? '守主路数已摸清' : tensFull ? '绷不住了' : '', () => { wIntel(r); addTens(2); }),
         /* --- hotfix3：大肥鱼夜市 10 件（返工后价：钓绳 3 鳞 / 小钱袋 1 鳞·鳞片 +3 / 硬要 1 鳞）。效果只映射到现有钩子：
              临时计数器（wineNext / tensionNext 同模式，setupFight 逐竿消耗）、完美窗口 perfectBonus、守主预兆 bossIntel、r.got / r.lines --- */
         mk('cord', '钓绳', '绷紧些，别让它跑 · 收线 +10%（3 竿）· 5 鳞', 3, '绳', '', () => { r.cordNext = (r.cordNext || 0) + 3; rogueSay('钓绳绷紧了——接下来三竿收线更快', 1.8); }),
@@ -10616,15 +10860,21 @@ const SceneArt = (() => {
         mk('dust', '蒙汗散', '一点粉末，大鱼发软 · 鱼体力 -15%（2 竿）· 6 鳞', 4, '散', '', () => { r.dustNext = (r.dustNext || 0) + 2; rogueSay('药粉顺水散开——大鱼发软', 1.8); }),
         mk('pouch', '小钱袋', '空袋子进来，鼓袋子出去 · 鳞片 +3 · 2 鳞', 1, '钱', '', () => { r.got += 3; rogueSay('钱袋鼓了一角：鳞 +3', 1.6); }),
         mk('brew', '新酿', '喉头一热，手也松 · 起手张力更松 3 竿 · 8 鳞', 5, '酿', wineFull ? '喝不动了' : '', () => { addWine(3); rogueSay('新酿入喉，手松了三分', 1.8); }),
-        mk('listen', '听更', '更鼓一响，水里的先动 · 守主预兆变长 · 6 鳞', 4, '更', r.bossIntel ? '守主路数已摸清' : '', () => { r.bossIntel = 1; rogueSay('更鼓听罢，水里的路数也亮了', 2); }),
+        mk('listen', '听更', '更鼓一响，水里的先动 · 守主预兆变长 · 6 鳞', 4, '更', r.bossIntel ? '守主路数已摸清' : '', () => { wIntel(r); }),
         mk('lifeline', '续命', '多一根线，多一条命——回头少 2 鳞 · 线 +1，夜市后 -2 鳞 · 5 鳞', 3, '续', r.lines >= 7 ? '线囊已满' : '', () => { r.lines++; r.shopAfter = (r.shopAfter || 0) + 2; rogueSay('续上一根线——回头少 2 鳞', 1.8); }),
         mk('yank', '急引', '猛拉一下，鱼也得拼，你也得拼 · 收线 +15%、鱼体力 +10%（1 竿）· 6 鳞', 4, '急', '', () => { r.yankNext = 1; rogueSay('急引上势——这一竿快，鱼也更硬', 1.8); }),
         mk('insist', '硬要', '硬着头皮上，少 1 鳞也值 · 起手张力更松 1 竿，鳞片 -1 · 2 鳞', 1, '硬', wineFull ? '喝不动了' : '', () => { addWine(1); r.got = Math.max(w_creditFloor(), r.got - 1); rogueSay('硬要来的——手松了，鳞少了', 1.8); }),
         mk('pincer', '钳口', '夹住鱼嘴，快收快放 · 鱼体力 -20%（1 竿），起手张力更紧 1 竿 · 6 鳞', 4, '钳', tensFull ? '绷不住了' : '', () => { r.pincerNext = 1; addTens(1); rogueSay('钳口夹住——这一竿鱼软，线也更绷', 1.8); }),
         /* --- hotfixF（F2）：高价货 15~25 鳞档（效果只拼现有钩子：cordNext / windowNext+addWine / lines+dustNext）；每人每夜程限购 1 件（r.fxHighBought） --- */
-        mk('icefall', '玄冰坠', '寒铁坠子，收线又快又稳 · 收线 +10%（5 竿），守主预兆变长 · 15 鳞', 15, '玄', r.fxHighBought && r.fxHighBought.icefall ? '本夜程已购过' : '', () => { r.fxHighBought = r.fxHighBought || {}; r.fxHighBought.icefall = 1; r.cordNext = (r.cordNext || 0) + 5; r.bossIntel = 1; rogueSay('坠子沉手——接下来五竿收线更快，守主的路数也亮了', 2.2); }, true),
+        mk('icefall', '玄冰坠', '寒铁坠子，收线又快又稳 · 收线 +10%（5 竿），守主预兆变长 · 15 鳞', 15, '玄', r.fxHighBought && r.fxHighBought.icefall ? '本夜程已购过' : '', () => { r.fxHighBought = r.fxHighBought || {}; r.fxHighBought.icefall = 1; r.cordNext = (r.cordNext || 0) + 5; wIntel(r); }, true),
         mk('moonch', '月华符', '月光浸过的符纸，看得真、抓得稳 · 三竿完美窗口更大，起手更松 3 竿 · 20 鳞', 20, '月', r.fxHighBought && r.fxHighBought.moonch ? '本夜程已购过' : wineFull ? '喝不动了' : '', () => { r.fxHighBought = r.fxHighBought || {}; r.fxHighBought.moonch = 1; r.windowNext = (r.windowNext || 0) + 3; addWine(3); rogueSay('符上月华未散——三竿看得更准，手也松', 2.2); }, true),
         mk('zhenscale', '镇水金鳞', '一片镇水的金鳞，挂上线囊稳水安神 · 线 +2，鱼体力 -15%（2 竿）· 25 鳞', 25, '金', r.fxHighBought && r.fxHighBought.zhenscale ? '本夜程已购过' : '', () => { r.fxHighBought = r.fxHighBought || {}; r.fxHighBought.zhenscale = 1; r.lines = Math.min(7, r.lines + 2); r.dustNext = (r.dustNext || 0) + 2; rogueSay('金鳞镇水——线囊沉了两股，大鱼发软', 2.2); }, true)
+        /* F4：新货 */
+        , mk('incense', '安神香', '下一竿钩口缓冲 +50%', 3, '香', '', () => { r.incenseNext = true; })
+        , mk('float', '坠铅', '下一竿张力上限 +30', 4, '坠', '', () => { r.floatNext = true; })
+        , mk('dew', '夜露', '下一竿咬口更快', 3, '露', '', () => { r.dewNext = true; })
+        , mk('windlamp', '气死风灯', '雾重时下一竿假口减半', 6, '灯', '', () => { r.windLamp = true; })
+        , mk('pearl', '珠蚌', '开蚌折 20 鳞 · 每趟限一件', 12, '珠', '', () => { r.got += 20; })
       ], mk), // 2a-2a：全量商品表照旧生成，再按 r.shelf 摆出（未抽中不显示）
       foot: [{ label: r.inPav ? '回歇脚亭' : '继续下竿', onClick: leaveShop }]
     });
@@ -10642,7 +10892,7 @@ const SceneArt = (() => {
         items: [
           { label: '帮她拾菱', note: '耗这一竿的工夫 · 鳞 +4', ico: '菱', onClick: done(() => { r.cast++; rogueGain(4); }) },
           /* 2a-2a：守主情报句按更次取（R_INTEL）——一更芦根老黑（原句）/ 四更雷泽；未列更次不出这一项 */
-          ...(R_INTEL[st] ? [{ label: '只听老底', note: `${R_INTEL[st]}—— 守主预兆变长`, ico: '听', onClick: done(() => { r.bossIntel = true; }) }] : []),
+          ...(R_INTEL[st] ? [{ label: '只听老底', note: `${R_INTEL[st]}—— 守主预兆变长`, ico: '听', onClick: done(() => { wIntel(r); }) }] : []),
           { label: '道声抱歉，走开', note: '不为所动 · 鳞 +1', ico: '去', onClick: done(() => { rogueGain(1); }) }
         ]
       },
@@ -10658,7 +10908,7 @@ const SceneArt = (() => {
         title: '奇遇 · 龙王庙', sub: '水边有座小庙，供桌上摆着三炷香、一只还温着的鸡。签筒在风里响。',
         items: [
           /* 2a-1：大肥鱼终版文案——守主预兆变长（走 bossIntel 路径，与守夜灯 / 听更同一条） */
-          { label: '上三炷香', note: '香火一炷，水里的也让三分 · 鳞 -4，守主预兆变长', ico: '香', onClick: done(() => { r.got = Math.max(0, r.got - 4); r.bossIntel = true; }) },
+          { label: '上三炷香', note: '香火一炷，水里的也让三分 · 鳞 -4，守主预兆变长', ico: '香', onClick: done(() => { r.got = Math.max(0, r.got - 4); wIntel(r); }) },
           { label: '拿走供品', note: '鳞 +8，可龙王爷记仇——守主更凶', ico: '供', onClick: done(() => { r.got += 8; r.angerBoss = true; }) },
           { label: '磕个头就走', note: '平安无事', ico: '拜', onClick: done(null) }
         ]
@@ -10670,7 +10920,7 @@ const SceneArt = (() => {
         { label: '讨一枚鸭蛋', note: '下两竿起手更松', ico: '蛋', onClick: done(() => { r.wineNext += 2; }) },
         { label: '买他的旧网', note: '鳞 -3，线 +1', ico: '网', onClick: done(() => { if (r.got >= 3) { r.got -= 3; r.lines++; } }) }] },
       { title: '奇遇 · 冰下灯火', sub: '冰面下有一点灯火在走，像是有人在水底赶路。', items: [
-        { label: '跟着灯走', note: '守主预兆变长，张力下一竿更绷', ico: '随', onClick: done(() => { r.bossIntel = 1; r.tensionNext = (r.tensionNext || 0) + 1; }) },
+        { label: '跟着灯走', note: '守主预兆变长，张力下一竿更绷', ico: '随', onClick: done(() => { wIntel(r); r.tensionNext = (r.tensionNext || 0) + 1; }) },
         { label: '凿冰去捞', note: '六成得鳞 +9，四成丢一条线', ico: '凿', onClick: done(() => { if (Math.random() < 0.6) rogueGain(9); else r.lines = Math.max(1, r.lines - 1); }) },
         { label: '闭眼走过', note: '鳞 +2', ico: '避', onClick: done(() => { rogueGain(2); }) }] },
       { title: '奇遇 · 避雨的说书人', sub: '说书人缩在破船下：「一段龙王的旧事，换你几片鳞。」', items: [
@@ -10780,8 +11030,8 @@ const SceneArt = (() => {
     });
   }
   const GROWTH_EXTRA = [
-    { get label() { return '习技能'; }, get note() { const r = rogueRun; return r.skillDrawn ? '这一亭已学过' : r.skills.length ? r.skills.map(k => `${R_SKILLS[k.id].name}${k.lv}`).join('、') : '主动与被动技 · 每亭一次'; }, get disabled() { return !!(rogueRun && rogueRun.skillDrawn); }, ico: '技', onClick: rogueSkillDraw },
-    { get label() { return '换竿'; }, get note() { const r = rogueRun; return r.rodPicked ? `这一亭已换：${R_RODS[r.rod].name}` : r.rod ? `在手：${R_RODS[r.rod].name}` : '软 / 硬 / 夜 · 每亭一次'; }, get disabled() { return !!(rogueRun && rogueRun.rodPicked); }, ico: '竿', onClick: rogueRodDraw }
+    { get label() { return '习技能'; }, get note() { const r = rogueRun; return r.skillDrawn ? '今夜已学过' : r.skills.length ? r.skills.map(k => `${R_SKILLS[k.id].name}${k.lv}`).join('、') : '主动与被动技 · 今夜一次'; }, get disabled() { return !!(rogueRun && rogueRun.skillDrawn); }, ico: '技', onClick: rogueSkillDraw },
+    { get label() { return '换竿'; }, get note() { const r = rogueRun; return r.rodPicked ? `这一亭已换：${R_RODS[r.rod].name}` : r.rod ? `在手：${R_RODS[r.rod].name} · 每亭可换一次` : '软 / 硬 / 夜 · 每亭可换一次'; }, get disabled() { return !!(rogueRun && rogueRun.rodPicked); }, ico: '竿', onClick: rogueRodDraw }
   ];
   /* 主动技按钮：只在肉鸽搏鱼中显示已装的主动技；左手拇指上方 */
   const skillBar = document.createElement('div'); skillBar.className = 'skill-bar';
@@ -10816,7 +11066,8 @@ const SceneArt = (() => {
       sub: `天赋抽取为主 · 已在身上 ${r.talents.length} 个 · 只在这一夜生效`,
       seal: '成长',
       items: [
-        { label: '天赋抽取', note: '抽一个当局被动 · 池不重复', ico: '赋', cls: 'primary', onClick: rogueTalentDraw },
+        /* 12-26 主人反馈：天赋今夜只定一次（原先每亭都能再抽，越叠越没选择）；换竿照旧每亭一次 */
+        { get label() { return '天赋抽取'; }, get note() { const r = rogueRun; return r.talentDrawn ? `今夜已定：${r.talents.map(id => ((PAV_TALENTS.find(t => t.id === id) || {}).name) || id).join('、')}` : '抽一个当局被动 · 今夜只定一次'; }, get disabled() { return !!(rogueRun && rogueRun.talentDrawn); }, ico: '赋', cls: 'primary', onClick: rogueTalentDraw },
         ...GROWTH_EXTRA
       ],
       foot: [{ label: '回歇脚亭', onClick: roguePavilion }]
@@ -10827,7 +11078,7 @@ const SceneArt = (() => {
     if (!rogueOn || !r) { rogueHub(); return; }
     r.inPav = true; rogueEnc = null;
     /* hotfix3（8.0-16）：每更第一次到歇脚亭重新进货（亭内来回不重置；关底打输回同一站也不重置） */
-    if (r.pavStage !== r.stage) { r.pavStage = r.stage; rogueRestock(); r.skillDrawn = false; r.rodPicked = false; }
+    if (r.pavStage !== r.stage) { r.pavStage = r.stage; rogueRestock(); r.rodPicked = false; } /* 12-26：技能改为今夜一次，skillDrawn 不再按亭重置 */
     gotoState('idle');
     const S = rogueStage(r.stage); // 2a-2a：四更按主线 or 变体取水面名 / 守主名
     const final = r.stage >= R_STAGES.length - 1; // 2a-1：关底在最后一更（五更）尽头
@@ -10841,8 +11092,9 @@ const SceneArt = (() => {
       /* hotfix2：赊账牌——下趟开局扣 2 鳞（clamp ≥ -3） */
       if (rogueHas('credit')) r.got = Math.max(-3, r.got - 2);
       rogueTideEnter(r.stage); // 2a-2a：换更洗一次鱼汛
-      rogueApplyStage(r.stage, !!R_VARIANTS[r.stage]); // 2a-2a：进有变体的更，题词留到选完夜路（rogueSpots）再出
-      rogueSay(hostLine('go'), 2.2); // 2a-1：亭主「赶路」台词
+      const fork = wIsNode(r.stage); // 2a-2b：本更是否分叉节点（节点数 / 位置见 wIsNode）
+      rogueApplyStage(r.stage, fork && !!R_VARIANTS[r.stage]); // 2a-2a：分叉进有变体的更，题词留到选完夜路（rogueSpots）再出；2a-2b：非分叉换更的题词由 rogueSpots 换成路上小事件
+      if (fork) rogueSay(hostLine('go'), 2.2); // 2a-1：亭主「赶路」台词（非分叉换更由路上小事件顶替）
       rogueSpots();
     };
     const skip = () => { rogueGain(skipGain); Sound.sfx.coin(); rogueSay(`跳过歇脚亭 · 鳞 +${skipGain}`, 1.8); advance(); };
@@ -10861,7 +11113,7 @@ const SceneArt = (() => {
           disabled: !r.relics.length, onClick: rogueFold }
       ],
       foot: [
-        { label: final ? `迎战关底「${r.bossIntel ? wBossName() : '水底黑影'}」` : `继续赶路 · ${rogueStage(r.stage + 1).watch}·${rogueStage(r.stage + 1).name}`, cls: 'primary', note: (final && r.bossRetry ? `它记仇了 · 体力 +${Math.round(((Rogue.bossAnger() || 1) - 1) * 100)}%` : ''), onClick: advance }, // 2a-2a：下一程名按主线 or 变体；2a-2b：关底名按情报——没买情报只见「水底黑影」；hotfix6：记仇层数明示
+        { label: final ? `迎战关底「${r.bossIntel ? wBossName() : '水底黑影'}」` : `继续赶路 · ${rogueStage(r.stage + 1).watch}·${rogueStage(r.stage + 1).name}${wIsNode(r.stage + 1) ? '（前方夜路分叉）' : ''}`, cls: 'primary', note: (final && r.bossRetry ? `它记仇了 · 体力 +${Math.round(((Rogue.bossAnger() || 1) - 1) * 100)}%` : ''), onClick: advance }, // 2a-2a：下一程名按主线 or 变体；2a-2b：关底名按情报——没买情报只见「水底黑影」；下一程是分叉节点时标出；hotfix6：记仇层数明示
         { label: `跳过歇脚亭 · 鳞 +${skipGain}`, onClick: skip }
       ]
     });
@@ -10881,6 +11133,7 @@ const SceneArt = (() => {
         label: t.name, note: t.desc, ico: t.name.slice(0, 1),
         onClick: () => {
           r.talents.push(t.id);
+          r.talentDrawn = true; // 12-26 主人反馈：天赋今夜只定一次
           if (t.id === 'firstRare') r.firstRarePend = true;
           Sound.sfx.upgrade();
           rogueSay(`天赋入手：「${t.name}」`, 2);
@@ -10987,7 +11240,7 @@ const SceneArt = (() => {
     coachDone = true;
     gotoState('idle');
     rogueRefreshBar();
-    rogueHintOnce('cast', layout.touch ? '按住湖面蓄力，松手抛竿' : '按住空格 / 鼠标蓄力，松手抛竿', 3); // hotfixF（F1）：每局只弹第一次
+    rogueHintOnce('cast', layout.touch ? '按住湖面蓄力，指针走到亮区再松手' : '按住空格 / 鼠标蓄力，指针走到亮区再松手', 3); // hotfixF（F1）：每局只弹第一次；F5-2：改提示亮区
   }
   function takeSp() {
     if (!rogueEnc || !rogueRun) return null;
@@ -10998,7 +11251,7 @@ const SceneArt = (() => {
   }
   function capMod(...a) {
     const m = capModBase(...a) - (rogueHas('glass') ? 30 : 0);
-    return rodIs('hard') && !talentOn('hardKeep') ? m - Math.round((UPG_FX.lineCap(curUp().line) + m) * 0.1) : m; // 2b：硬竿上限 -10%
+    return (rodIs('hard') && !talentOn('hardKeep') ? m - Math.round((UPG_FX.lineCap(curUp().line) + m) * 0.1) : m) + ((a[0] && a[0].capDelta) || 0); /* F4：最终上限直接加减 */ // 2b：硬竿上限 -10%
   }
   function capModBase(F) {
     let m = RM.up.rod * 8 + (rogueHas('cush') ? 25 : 0) + (rogueHas('cush15') ? 15 : 0) - (rogueHas('gamble') ? 25 : 0) + (rogueHas('moon') && rogueRun && rogueRun.lines === 1 ? 30 : 0);
@@ -11031,12 +11284,20 @@ const SceneArt = (() => {
     e.hooked = true; e.phase = 'fight';
     const kind = e.kind, st = e.stage, boss = kind === 'boss';
     F.lockT = 0; F.hookGained = false;
+    /* F4：石梁下 −50 / 坠铅 +30 */
+    F.capDelta = (r.floatNext ? 30 : 0) - (r.spotTensCut || 0);
+    r.floatNext = false; r.spotTensCut = 0;
     const nRelic = r.relics.length, nTalent = r.talents.length;
     const tideLv = RM.tideLv || 1; // 读口预留：夜潮每层鱼体力 +15%（第三批 TIDE 表接线，本批恒 1 → 乘 1）
     /* 2a-1（8.0-11 根因 c）：关底发力系数 1.35 → 1.5；阶段字段挂 rogueEnc（bossStage 1~3），三阶段行为见 bossPhaseTick */
     const p = (boss ? 1.5 : kind === 'small' ? 0.7 : kind === 'big' ? 1.05 : 1.2) * (1 + st * 0.12);
-    /* 2a-1（8.0-11 根因 b）：鱼随构筑长——鱼体力 × (1 + 奇物数 × 0.06)，关底额外 × (1 + 奇物数 × 0.10 + 天赋数 × 0.05)；成长系数下限 1（不低于基础值） */
-    const grow = Math.max(1, 1 + nRelic * 0.06) * (boss ? Math.max(1, 1 + nRelic * 0.10 + nTalent * 0.05) : 1) * (1 + 0.15 * (tideLv - 1));
+    /* 2a-1（8.0-11 根因 b）：鱼随构筑长——普通鱼体力 × (1 + 奇物数 × 0.06)（本批不动）；成长系数下限 1（不低于基础值） */
+    /* 2a-2b（修订说明③）：Boss 强度走平均水平线——关底改为弱成长 × (1 + 奇物数 × 0.03 + 天赋数 × 0.02)，总上限 +30%，
+       替换原 (1 + 奇物 × 0.10 + 天赋 × 0.05) 公式；三阶段机制 / 攻击频率 / 尖峰伤害（p / tensionScale / burstScale）一律不动。
+       记仇（hotfix6 bossAnger）/ 拿供品（angerBoss）等既有乘区不在本式内 */
+    const growFish = Math.max(1, 1 + nRelic * 0.06);
+    const growBoss = Math.min(1.30, Math.max(1, 1 + nRelic * 0.03 + nTalent * 0.02));
+    const grow = (boss ? growBoss : growFish) * (1 + 0.15 * (tideLv - 1));
     /* 鱼体力削减改加算，封顶 -35%（8.0-11）：倒刺钩 .30 / 破渔网 .15 / 散力 .15 / 握霜 .20 / 夜沉（二更）.20 / 蛟怯（关底）.20 / 静舟（静水）.10 / 龙王套效（守主）.30 / 沉影加倍代价 +.30 */
     let cut = 0;
     if (rogueHas('barb')) cut += 0.30;
@@ -11051,7 +11312,7 @@ const SceneArt = (() => {
     cut = clamp(cut, -0.3, 0.35);
     r.shadowFish = false;
     /* 关底基础体力 160 → 220（8.0-11）：关底固定在最后一更，不再叠更次系数（否则五更 ×1.8 会到 396，超出设计口径） */
-    F.staminaMax = (boss ? 220 : (kind === 'small' ? 35 : 80) * (1 + st * 0.2)) * grow * (1 - cut) * (rogueHas('oldbell') ? 1.15 : 1) * (boss && r.angerBoss ? 1.15 : 1); // hotfix2：旧渔铃——鱼挣扎时长 +15%（体力上限参数层）
+    F.staminaMax = (boss ? 220 : (kind === 'small' ? 35 : 80) * (1 + st * 0.2)) * grow * (1 - cut) * (rogueHas('oldbell') ? 1.15 : 1) * (boss && r.angerBoss ? 1.15 : 1) * (F.castK || 1); // hotfix2：旧渔铃——鱼挣扎时长 +15%（体力上限参数层）；F5-2：抛竿档位 完美 ×0.88 / 毛躁 ×1.08
     F.stamina = F.staminaMax * (quality === 'perfect' ? 0.9 : 1);
     /* v11：奇物与奇遇对起手张力的影响 */
     if (rogueHas('wine')) F.tension *= 0.8;
@@ -11087,10 +11348,12 @@ const SceneArt = (() => {
     /* 2a-2b：开局事件参数层——借竿一用（鱼体力 −10% 整局）/ 借竿又借线（收线 +20% × 3 竿，逐竿消耗） */
     if (r.evStaCut) F.staminaMax *= 0.90;
     if (r.evReel3 > 0) { r.evReel3--; F.reelTemp += 0.20; }
-    /* 2a-2b：Boss 池 3 变体（复用黑影系统，行为参数区分，无新美术）——霜脊白蛟 = 默认三阶段连冲 + 结霜；玄冰鳌 = 慢而重（尖峰大 / 结霜提前到二阶段 / 冲撞少）；墨蛟王 = 假口多 + 冲刺变向（假口走 Rogue.fakeMul） */
+    /* 2a-2b：Boss 池 3 变体（复用黑影系统，行为参数区分，无新美术）——霜脊白蛟 = 默认三阶段连冲 + 结霜；
+       玄冰鳌 = 慢而重（体力 ×1.15 / 张力尖峰 ×1.3 / 冲撞少 ×0.85，结霜提前到二阶段，见 W_BOSSES.frostFrom）；
+       墨蛟王 = 假口多（Rogue.fakeMul ×1.6）+ 冲刺变向（sideDiff ×1.3）+ 下潜消失（hideOnDive：dive 段鱼身淡出，fightTick 写 F.hideK，渲染层读取） */
     if (boss) {
       if (r.w_boss === 'xuanbing') { F.staminaMax *= 1.15; F.tensionScale *= 1.3; F.burstScale *= 0.85; }
-      else if (r.w_boss === 'mojiao') { F.sideDiff *= 1.3; F.staminaMax *= 0.95; }
+      else if (r.w_boss === 'mojiao') { F.sideDiff *= 1.3; F.staminaMax *= 0.95; F.hideOnDive = true; }
     }
     F.graceK = 1;
     F.overload = false; F.overloadK = 1; F.rodTier = '夜竿'; F.weightRatio = 1;
@@ -11165,9 +11428,9 @@ const SceneArt = (() => {
       } else {
         F.rgMiss += dt;
         F.tension += 10 * dt;
-        /* v13：钻草机制——二更·芦荡（stage 1）；2a-1：四更·沉舟（stage 3）与关底二阶段起也挂
-           2a-2a：四更只有险路变体「沉舟」才钻草（rogueRun.variants[3]），主线雷泽不钻草；雷击块两种都挂、不动 */
-        const weedOn = stageIdx === 1 || (stageIdx === 3 && rogueVariantOn(3)) || bossStage >= 2;
+        /* v13：钻草机制——二更·芦荡（stage 1）；2a-1：关底二阶段起也挂
+           2a-2a：四更只有险路变体「沉舟」才钻草（主线雷泽不钻草）；2a-2b：改读变体 mech 开关（沉舟 / 断桥 / 暗礁 = weed）；雷击块两种都挂、不动 */
+        const weedOn = stageIdx === 1 || rogueVariantMech(stageIdx, 'weed') || bossStage >= 2;
         if (weedOn && F.rgMiss > 1.1 + (rogueHas('scale') ? 0.4 : 0)) {
           F.rgMiss = -9;
           F.tension += (rogueHas('scale') ? 14 : 28);
@@ -11181,8 +11444,9 @@ const SceneArt = (() => {
       }
     } else F.rgMiss = Math.max(0, F.rgMiss - dt);
     /* v13：结霜机制——三更·寒潭深水（stage 2）；2a-1：五更·龙庭前水（stage 4）与关底三阶段起也挂；雷击机制见下（2a-1b 迁回） */
-    /* 2a-2b：结霜条件扩展——寒露天象二更起结霜；玄冰鳌（结霜为主）关底二阶段起提前结霜。既有数值不动 */
-    const frostOn = stageIdx === 2 || stageIdx === 4 || bossStage >= 3 || (rogueRun.w_omen === 'hanlu' && stageIdx >= 1) || (bossStage >= 2 && rogueRun.w_boss === 'xuanbing');
+    /* 2a-2b：结霜条件按 W_TABLE.mech 表读（三更 / 五更 / 关底三阶段 / 寒露二更起）+ 玄冰鳌（结霜为主）关底 frostFrom 阶段起提前结霜。既有数值不动 */
+    const wm = W_TABLE.mech, wb = boss ? wBoss() : null;
+    const frostOn = wm.frostStages.includes(stageIdx) || bossStage >= wm.frostBossStage || (rogueRun.w_omen === wm.frostOmen && stageIdx >= wm.frostOmenFrom) || !!(wb && wb.frostFrom && bossStage >= wb.frostFrom);
     if (frostOn) {
       if (F.reeling) {
         F.rgHold += dt;
@@ -11198,27 +11462,11 @@ const SceneArt = (() => {
        到点 rogueStrikeFlash 闪白：带引雷针 → 雷劈在鱼身上（体力 -25）；正在收线 → 张力 +48；警告期内松手 → 躲过去了。
        间隔 rgBolt = rand(4, 7)；数值原样迁，调平衡另起。三句结果文案是结算反馈（≥4s 一次，不算刷屏），不过 fightTipBudget。
        F.rgBolt / F.rgFlash 在 setupFight 每竿重置；警告层由 rogueHideFlash 在上岸 / 失手 / 离场 / 换更处清掉 */
-    /* 2a-2b：雷雨天象复用同一雷击块——条件从「仅四更」扩为「四更 ‖ 雷雨天象（关底前）」；块内数值与三句文案一字未动（任务书第五节红线） */
-    const wBoltOn = stageIdx === 3 || (rogueRun.w_omen === 'leiyu' && stageIdx < 4);
-    if (wBoltOn) {
-      if (F.rgFlash > 0) {
-        F.rgFlash -= dt;
-        if (F.rgFlash <= 0) {
-          F.rgBolt = rand(4, 7);
-          rogueStrikeFlash();
-          Sound.sfx.jump(0.8);
-          if (rogueHas('thunder')) {
-            F.stamina -= 25; rogueSay('雷劈在鱼身上！', 1.8);
-          } else if (F.reeling) {
-            F.tension += 48; rogueSay('轰——雷顺着线上来了！', 1.8);
-          } else rogueSay('躲过去了', 1.4);
-        }
-      } else if ((F.rgBolt -= dt) <= 0) {
-        F.rgFlash = 0.9 + (rogueHas('calm') ? 0.8 : 0) + (rogueHas('boot') ? 0.35 : 0) + (rogueRun && rogueRun.slowbolt ? 0.5 : 0);
-        rogueWarnFlash();
-        Sound.sfx.turnWarn();
-      }
-    }
+    /* 2a-2b：雷击条件按 W_TABLE.mech 表读——「四更 ‖ 雷雨天象（关底前）」；判定整体挪进统一入口 rogueBoltTick（数值与三句文案一字未动，任务书第五节红线） */
+    const wBoltOn = wm.boltStages.includes(stageIdx) || (rogueRun.w_omen === wm.boltOmen && stageIdx <= wm.boltOmenMax);
+    if (wBoltOn) rogueBoltTick(F, dt);
+    /* 2a-2b：墨蛟王「下潜消失」——下潜段鱼身渐隐（0.3），其余时段渐回；只写 F.hideK 供渲染层读 */
+    if (F.hideOnDive) F.hideK = approach(F.hideK ?? 0.95, F.mode === 'dive' ? 0.3 : 0.95, dt * 4);
     if (rogueHas('soft') && !F.reeling) F.stamina -= 6 * dt;
     F.tension = clamp(F.tension, 0, 160);
     F.stamina = clamp(F.stamina, 0, F.staminaMax);
@@ -11238,6 +11486,7 @@ const SceneArt = (() => {
     }
     skillCastEnd();
     e.phase = 'lost'; e.reason = reason; e.lost = true; e.hooked = false;
+    if (el.rogueFlash.classList.contains('on')) rogueBoltEmit('cancel'); // 2a-2b：雷击统一入口——失手清警告层同样广播 cancel
     rogueStrikeToken++; el.rogueFlash.className = 'rogue-flash'; // 2a-1b：失手离场清掉雷击警告层（不碰同帧刚发的失手短词 / 横幅）
     rogueRun.chain = 0;
     rogueRun.failStreak = (rogueRun.failStreak || 0) + 1;
@@ -11362,8 +11611,24 @@ const SceneArt = (() => {
     rogueBarAcc -= dt;
     if (rogueBarAcc <= 0) { rogueBarAcc = 0.15; rogueRefreshBar(); }
     const e = rogueEnc;
-    if (!e || !rogueRun || rogueLayer || modal || state !== 'idle') return;
-    if (e.lost) {
+    if (!e || !rogueRun || rogueLayer || modal) return;
+    /* F16① 保险（12-25 P0 包里的修复一直没进主线，12-26 补入）：失手已标记（e.lost）却还停在抛竿 / 刺鱼 / 搏鱼态 → 清场回 idle 再结算。
+       触发场景：断线后的收线返回动画空档里手指又按了一下湖面，状态被带走，失手面板永远弹不出来（= 断线卡死） */
+    if (e.lost && ['waiting', 'hookset', 'fight', 'charging', 'casting'].includes(state)) {
+      rogueClearInput();
+      fight = null; wait = null; landing = null; cast = null; flee = null; retRig = null;
+      rig.visible = false; rig.alpha = 1; rig.flight = false; rig.sink = 0;
+      el.fightHud.classList.remove('surge', 'dive', 'jump', 'shake', 'steerL', 'steerR', 'alert');
+      rogueHideFlash();
+      gotoState('idle');
+    }
+    /* 12-26 主人真机「断线与上鱼同时出现 → 卡死」同类兜底：搏鱼对象已清空却停在搏鱼 / 刺鱼 / 上岸态（无失手标记）→ 回钓点，不许干等 */
+    if (!e.lost && ((state === 'fight' || state === 'hookset') && !fight || state === 'landing' && !landing)) {
+      rogueClearInput(); gotoState('idle'); rogueSpots(); return;
+    }
+    if (state !== 'idle') return;
+    if (e.lost && !e.lossHandled) {
+      e.lossHandled = true;
       if (rogueRun.lines <= 0) { rogueEnc = null; rogueEnd(false); }
       else rogueLoseScreen(ROGUE_LOSE[e.reason] || '脱钩了');
     }
@@ -11450,6 +11715,7 @@ const SceneArt = (() => {
     Sound.sfx.click();
     rogueOn = false; rogueRun = null; rogueEnc = null;
     Weather.stop(false); // 2b-B：退出一夜垂钓，天气与雨/风轨淡出回晴
+    el.rbRule.classList.remove('omen'); el.rbRule.title = ''; el.rbRule.textContent = ''; // 2a-2b：退出一夜垂钓，顶栏天象词条随之收（rogueRefreshBar 在岸上不再刷）
     rootEl.classList.remove('rogue');
     el.rogueBar.classList.remove('show');
     rogueClearInput();
@@ -11528,7 +11794,17 @@ const SceneArt = (() => {
     tideEnter: rogueTideEnter, tideInfo: rogueTideInfo, tideFish: rogueTideFish, tidePrice: rogueTidePrice,
     restock: rogueRestock, shelfKeys: () => (rogueRun && rogueRun.shelf) ? rogueRun.shelf.slice() : [],
     /* 2b-B：天气读口与测试口（setSky 为天象覆盖参数口子，2a-2 接机制时用） */
-    weather: { cur: () => Weather.cur, setStage: (i, o) => Weather.setForStage(i, o), setSky: o => Weather.setSky(o), bolt: n => Weather.bolt(n) },
+    weather: { cur: () => Weather.cur, fog: () => Weather.fogBoost(), setStage: (i, o) => Weather.setForStage(i, o), setSky: o => Weather.setSky(o), bolt: n => Weather.bolt(n) },
+    /* 2a-2b：随机内容读口（天象 / Boss 池 / 变体池 / 分叉节点 / 天气表）+ 雷击统一事件接口——
+       2b 只许 Rogue.bolt.on(fn) 监听做表现：fn(phase, data)，phase ∈ 'warn' | 'flash' | 'strike' | 'cancel'；判定只在 rogueBoltTick 一处 */
+    omens: W_OMENS, omen: wOmen, bosses: W_BOSSES, boss: wBoss, bossName: wBossName, intel: wIntel,
+    variant: rogueVariant, variantKeys: rogueVariantKeys, variantMech: rogueVariantMech, roadLines: W_ROAD_LINES,
+    crossNodes: () => rogueRun ? (rogueRun.crossNodes || []).slice() : [], isNode: wIsNode, weatherTable: W_TABLE,
+    bolt: {
+      on(fn) { if (typeof fn === 'function') wBoltLs.push(fn); return () => { const i = wBoltLs.indexOf(fn); if (i >= 0) wBoltLs.splice(i, 1); }; },
+      off(fn) { const i = wBoltLs.indexOf(fn); if (i >= 0) wBoltLs.splice(i, 1); },
+      count: () => wBoltLs.length, tick: rogueBoltTick, emit: rogueBoltEmit
+    },
     debug() { return { on: rogueOn, run: rogueRun ? Object.assign({}, rogueRun) : null, enc: rogueEnc ? Object.assign({}, rogueEnc) : null, layer: rogueLayerKind, meta: JSON.parse(JSON.stringify(RM)), cap: lineCapNow(fight), wx: Weather.cur }; }
   };
 
